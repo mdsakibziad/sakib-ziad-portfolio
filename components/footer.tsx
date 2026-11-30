@@ -40,7 +40,7 @@ export function Footer() {
             <div>
               <a
                 href="mailto:witlyn@sakibziad.my"
-                className="text-2xl sm:text-3xl font-black tracking-tight text-[#050609] hover:opacity-75 transition-opacity block"
+                className="text-lg sm:text-xl lg:text-2xl font-black tracking-tight text-[#050609] hover:opacity-75 transition-opacity block break-all sm:break-normal"
               >
                 witlyn@sakibziad.my
               </a>

@@ -255,6 +255,17 @@ export function ChannelMultiplication() {
                             className="object-cover"
                           />
                         </div>
+                      ) : item.frameType === 'phone-story' ? (
+                        <div className="relative aspect-[9/16] max-h-[380px] w-full mx-auto border border-[#292929] overflow-hidden bg-black">
+                          <Image
+                            src={item.imageSrc}
+                            alt={`${item.channel} visual`}
+                            fill
+                            unoptimized
+                            sizes="(max-width: 768px) 100vw, 300px"
+                            className="object-cover object-top"
+                          />
+                        </div>
                       ) : (
                         <div className="relative aspect-[4/5] w-full border border-[#292929] overflow-hidden bg-black">
                           <Image
