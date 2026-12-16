@@ -1,143 +1,136 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Loader2 } from 'lucide-react'
+import { ArrowRight, Scale, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { MaskText } from '@/components/mask-text'
 
-const EASE_LUXURY = [0.16, 1, 0.3, 1] as const
+const PRODUCT_NOTES = [
+  {
+    num: '01',
+    tag: 'ONBOARDING & UX',
+    readTime: '3 MIN READ',
+    title: 'Why cutting 7 clicks to 4 beats rewriting your AI tooltips',
+    summary:
+      'When users stall on Step 2 of an AI product, the root cause is rarely unclear copy—it is blank-canvas paralysis. Pre-seeding intent and showing a dry-run output in 22 seconds unlocks activation.',
+    keyTakeaway: 'Trade-off: Hide advanced model parameters on Day 1 to protect Time-to-First-Value.',
+  },
+  {
+    num: '02',
+    tag: 'TRUST & RAG ARCHITECTURE',
+    readTime: '4 MIN READ',
+    title: 'Designing for probabilistic systems: confidence thresholds & forced abstention',
+    summary:
+      'Users abandon AI copilots after a single confident hallucination. Shipping inline source citations and forcing the model to abstain below a 0.78 confidence score turned 31% adoption into 86%.',
+    keyTakeaway: 'Trade-off: Accept slightly lower autonomous coverage for near-zero policy errors.',
+  },
+  {
+    num: '03',
+    tag: 'LLMOPS & STRATEGY',
+    readTime: '3 MIN READ',
+    title: 'Vibe-checking prompts in a playground is not a release strategy',
+    summary:
+      'Without a golden evaluation dataset, fixing one prompt edge case silently breaks three others. Treating prompts like code with automated CI evals speeds up shipping and cuts token spend by 60%.',
+    keyTakeaway: 'Trade-off: Add a 12-minute CI eval gate to eliminate silent production regressions.',
+  },
+] as const
 
 export default function InsightsPage() {
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-  const [loading, setLoading] = useState(false)
-
-  async function handleSubscribe(e: React.FormEvent) {
-    e.preventDefault()
-    if (!email) return
-    setLoading(true)
-    try {
-      await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'insights' }),
-      })
-      setSubscribed(true)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   return (
-    <div className="bg-background text-ivory min-h-screen selection:bg-white selection:text-black pt-36 sm:pt-40">
+    <div className="bg-[#050609] text-[#ece8e1] min-h-screen selection:bg-[#f4521c] selection:text-[#050609] pt-28 sm:pt-36">
+      {/* ── Header ── */}
+      <section className="pb-16 border-b border-[#292929]" aria-label="Product Thinking Header">
+        <div className="container-luxury">
+          <div className="flex items-center justify-between border-b border-[#292929] pb-4 mb-10">
+            <span className="label-mono !text-[#f4521c] flex items-center gap-2">
+              <span className="w-2 h-2 bg-[#f4521c]" />
+              PRODUCT THINKING // NOTES
+            </span>
+            <span className="label-mono text-[#8a8a8a]">AI STRATEGY · UX · EVALS</span>
+          </div>
 
-      {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <section className="section-pad border-b border-border" aria-label="Insights Header">
-        <div className="container-luxury max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE_LUXURY }}
-          >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-pill text-[11px] uppercase tracking-[0.2em] text-muted-light mb-8">
-              Strategic Essays & Theory
-            </div>
-
-            <h1 className="heading-hero text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6">
-              Thinking at the intersection of{' '}
-              <span className="italic font-fraunces font-light text-ivory">
-                generative intelligence and beauty.
-              </span>
-            </h1>
-
-            <p className="body-editorial text-lg sm:text-xl text-muted-light max-w-2xl">
-              Rigorous strategic essays, prompt architecture breakdowns, and category analyses examining how prestige brands compound equity in the AI era.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Editorial Coming-Soon Notice ─────────────────────────────────────── */}
-      <section className="section-pad bg-surface/30" aria-label="Essays In Progress">
-        <div className="container-luxury max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE_LUXURY, delay: 0.15 }}
-            className="card-surface p-8 sm:p-12 md:p-16 text-center flex flex-col items-center"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-surface border border-border flex items-center justify-center text-ivory mb-6">
-              <BookOpen className="w-6 h-6 stroke-[1.5]" />
-            </div>
-
-            <span className="eyebrow-luxury mb-3 block">Publication Schedule</span>
-            <h2 className="heading-section text-2xl sm:text-3xl md:text-4xl mb-4">
-              Long-Form Essays in Active Development
-            </h2>
-
-            <p className="body-editorial text-base sm:text-lg text-muted-light max-w-xl mx-auto mb-8 leading-relaxed">
-              We are finalizing a series of forensic case studies and systems blueprints detailing proprietary diffusion pipelines for beauty and skincare.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-              <Button asChild variant="default" size="lg" className="w-full sm:w-auto">
-                <a
-                  href="https://www.linkedin.com/in/sakib-ziad-290104211/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2"
-                >
-                  <span>Follow Real-Time Writing on LinkedIn</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </Button>
-
-              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                <Link href="/work" className="flex items-center justify-center gap-2">
-                  <span>Explore Selected Work</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Private Dispatch / Notification Signup ──────────────────────────── */}
-      <section className="section-pad border-t border-border bg-surface/50 text-center" aria-label="Notification">
-        <div className="container-luxury max-w-xl mx-auto">
-          <p className="eyebrow-luxury mb-3">Early Access</p>
-          <h2 className="heading-section text-3xl sm:text-4xl mb-4">
-            Receive New Essays Directly
-          </h2>
-          <p className="body-muted mb-8 text-sm">
-            No marketing fluff or spam. We email exclusively when a major strategic framework or case study goes live.
-          </p>
-
-          {subscribed ? (
-            <div className="card-surface p-6 inline-flex items-center gap-3 text-ivory text-sm">
-              <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-              <span>You are confirmed for the private dispatch list.</span>
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <Input
-                type="email"
-                required
-                placeholder="Enter your work email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+          <div className="max-w-4xl space-y-5">
+            <h1 className="font-inter font-black uppercase text-4xl sm:text-6xl text-[#ece8e1] tracking-[-0.05em] leading-[0.94]">
+              <MaskText
+                immediate
+                lines={[
+                  'SHORT NOTES ON',
+                  <span key="accent" className="text-[#f4521c]">
+                    AI PRODUCT DECISIONS.
+                  </span>,
+                ]}
               />
-              <Button type="submit" variant="default" size="md" className="shrink-0" disabled={loading}>
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Subscribe'}
-              </Button>
-            </form>
-          )}
+            </h1>
+            <p className="font-inter text-base sm:text-lg text-[#bdb8b0] max-w-2xl leading-relaxed">
+              How I think about trade-offs, probabilistic UX, activation friction, and turning
+              generative models into reliable products.
+            </p>
+          </div>
         </div>
       </section>
 
+      {/* ── Notes List ── */}
+      <section className="py-16 sm:py-20 border-b border-[#292929]" aria-label="Product Notes">
+        <div className="container-luxury space-y-6">
+          {PRODUCT_NOTES.map((note) => (
+            <article
+              key={note.num}
+              className="border border-[#292929] bg-[#0b0c10] p-6 sm:p-8 hover:border-[#f4521c]/70 transition-colors"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#292929] pb-4 mb-5">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-[#f4521c] font-bold">
+                    NOTE {note.num}
+                  </span>
+                  <span className="text-[#292929]">•</span>
+                  <span className="font-mono text-[11px] uppercase text-[#8a8a8a]">{note.tag}</span>
+                </div>
+                <span className="font-mono text-[10px] text-[#8a8a8a]">{note.readTime}</span>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-8 space-y-3">
+                  <h2 className="font-inter font-black text-2xl sm:text-3xl text-[#ece8e1] tracking-tight leading-snug">
+                    {note.title}
+                  </h2>
+                  <p className="font-inter text-sm sm:text-base text-[#bdb8b0] leading-relaxed">
+                    {note.summary}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-4 border border-[#292929] border-l-2 border-l-[#f4521c] bg-[#050609] p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-[#f4521c]">
+                    <Scale className="w-3.5 h-3.5" />
+                    <span className="font-mono text-[10px] uppercase tracking-widest font-bold">
+                      CORE TRADE-OFF
+                    </span>
+                  </div>
+                  <p className="font-inter text-xs sm:text-sm text-[#ece8e1] leading-relaxed">
+                    {note.keyTakeaway}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Bottom CTA ── */}
+      <section className="py-20 bg-[#0b0c10]" aria-label="CTA">
+        <div className="container-luxury max-w-3xl text-center space-y-6">
+          <Sparkles className="w-6 h-6 text-[#f4521c] mx-auto" />
+          <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1]">
+            SEE THESE PRINCIPLES APPLIED IN CASE STUDIES
+          </h2>
+          <Button asChild className="btn-acid h-12 px-8 rounded-none">
+            <Link href="/work" className="flex items-center gap-2">
+              <span>EXPLORE CASE STUDIES</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
     </div>
   )
 }

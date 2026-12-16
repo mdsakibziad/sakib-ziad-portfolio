@@ -26,10 +26,10 @@ const plexMono = IBM_Plex_Mono({
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Sakib Ziad — Creative Strategist & Commercial Director',
+  name: 'Sakib Ziad — AI Product Manager',
   url: 'https://sakibziad.my',
   description:
-    'Helping beauty & skincare brands compound revenue through high-performance creative direction, sensory systems, and rapid commercial production.',
+    'AI Product Manager portfolio focused on product thinking, trade-offs, LLM evaluations, and measurable user outcomes.',
   author: {
     '@type': 'Person',
     name: 'Sakib Ziad',
@@ -42,25 +42,20 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 export const metadata: Metadata = {
   metadataBase: new URL('https://sakibziad.my'),
   title: {
-    default: 'Sakib Ziad — Creative Strategist & Commercial Director for Beauty & Skincare Brands',
+    default: 'Sakib Ziad — AI Product Manager',
     template: '%s · Sakib Ziad',
   },
   description:
-    'Senior Creative Strategist & Commercial Director. Helping beauty, skincare, and cosmetics brands scale profitably with high-velocity creative architecture, thumb-stop hook design, and rapid 72-hour studio production.',
+    'AI Product Manager portfolio showing how I think, the trade-offs I make, and why my product decisions worked.',
   keywords: [
-    'Creative Strategist',
-    'Senior Creative Strategist',
-    'Beauty Creative Strategist',
-    'Skincare Creative Strategist',
-    'Commercial Director',
-    'Beauty Brand Creative Director',
-    'Direct-Response Creative Strategist',
-    'Paid Social Creative Director',
-    'E-commerce Creative Strategist',
-    'Thumb-Stop Rate Optimization',
-    'High-Performance Creative Systems',
+    'AI Product Manager',
+    'Product Manager Portfolio',
+    'LLM Product Management',
+    'AI UX',
+    'RAG Systems',
+    'LLM Evals',
+    '0-to-1 AI Products',
     'Sakib Ziad',
-    'Witlyn',
   ],
   authors: [{ name: 'Sakib Ziad', url: 'https://sakibziad.my' }],
   creator: 'Sakib Ziad',

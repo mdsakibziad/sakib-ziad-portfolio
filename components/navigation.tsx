@@ -10,11 +10,10 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 import { TopGuaranteeBanner } from './top-guarantee-banner'
 
 const NAV_LINKS = [
-  { label: 'Work',       href: '/work' },
-  { label: 'Consulting', href: '/consulting' },
-  { label: 'Membership', href: '/membership' },
-  { label: 'About',      href: '/about' },
-  { label: 'Contact',    href: '/contact' },
+  { label: 'Case Studies', href: '/work' },
+  { label: 'Thinking',     href: '/insights' },
+  { label: 'About',        href: '/about' },
+  { label: 'Contact',      href: '/contact' },
 ] as const
 
 export function Navigation() {
@@ -87,7 +86,7 @@ export function Navigation() {
                   ))}
                 </span>
                 <span className="label-mono hidden md:inline-block !text-[#8a8a8a] text-[10px]">
-                  // STRATEGIST
+                  // AI PRODUCT MANAGER
                 </span>
               </Link>
 
@@ -146,7 +145,7 @@ export function Navigation() {
                   href="/contact"
                   className="btn-acid h-10 px-5 text-xs font-bold"
                 >
-                  <span>Apply for a Call</span>
+                  <span>Get in Touch</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -230,7 +229,7 @@ export function Navigation() {
             <div className="relative z-10 pt-6 border-t border-[#292929] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-1">
                 <p className="label-mono !text-[#ece8e1]">SAKIB ZIAD</p>
-                <p className="label-mono">BEAUTY & SKINCARE CREATIVE STRATEGIST</p>
+                <p className="label-mono">AI PRODUCT MANAGER</p>
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
@@ -246,7 +245,7 @@ export function Navigation() {
                   onClick={() => setMenuOpen(false)}
                   className="btn-acid w-full sm:w-auto h-12 px-6 text-xs"
                 >
-                  <span>Apply for a Call</span>
+                  <span>Get in Touch</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>

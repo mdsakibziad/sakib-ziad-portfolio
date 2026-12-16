@@ -2,271 +2,179 @@
 
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { SplitRevealImage } from '@/components/split-reveal-image'
 import { MaskText } from '@/components/mask-text'
-import { motion } from 'framer-motion'
 
 export default function AboutPage() {
   const beliefs = [
     {
       num: '01',
-      title: 'CREATIVE DIRECTION IS LEVERAGE, NOT DECORATION',
-      body: 'The beauty brands that will dominate are not replacing human creative direction with automated shortcuts. They are empowering taste with technical systems — achieving visual scale and velocity previously restricted to conglomerate budgets.',
+      title: 'THINKING BEATS TEMPLATES',
+      body: 'Most AI products fail not because the underlying model is weak, but because nobody defined the user tension, the trust boundary, or the fastest path to first value.',
     },
     {
       num: '02',
-      title: 'PRESTIGE AESTHETICS DEMAND VERTICAL SPECIALIZATION',
-      body: 'Generalist creators produce plastic, uninspired caricatures. Beauty and cosmetics require deep category intuition: botanical caustics, skin subsurface scattering, packaging refraction, and emotional luxury positioning.',
+      title: 'EVALS OVER VIBES',
+      body: 'Probabilistic systems cannot be managed with gut feelings. I treat prompts, retrieval, and model routing like production code—gated by golden datasets and clear latency/cost trade-offs.',
     },
     {
       num: '03',
-      title: 'TACTICS EXPIRE. PROPRIETARY SYSTEMS COMPOUND',
-      body: 'A viral video trend delivers temporary traffic and vanishes. An internal creative architecture and rapid commercial production pipeline compounds in velocity, consistency, and margin every single month.',
+      title: 'CONSTRAINTS CREATE CLARITY',
+      body: 'Users do not want a blank prompt box and 12 model sliders. Removing steps—7 clicks down to 4—turns intimidating AI capabilities into habits people actually keep.',
     },
   ]
 
-
-  const expertisePoints = [
+  const capabilities = [
     {
       num: '01',
-      title: 'DIRECT-RESPONSE CREATIVE ARCHITECTURE',
-      desc: 'Translating abstract cosmetic benefits into scroll-stopping paid-social video hooks and visual proof demonstrations that consistently cut CPA by 30%–45%.',
+      title: '0-TO-1 AI PRODUCT DISCOVERY',
+      desc: 'Translating messy user workflows into structured AI interventions—identifying where deterministic rules beat LLMs and where generative systems create real leverage.',
     },
     {
       num: '02',
-      title: 'SENSORY COSMETIC DIRECTING & TEXTURE PHYSICS',
-      desc: 'Engineering studio lighting caustics, optical bottle reflections, and tactile formula dispersion (gel-to-milk blooms, peptide matrix cushion, clear water-veils) so consumers instantly feel the formula on skin.',
+      title: 'ACTIVATION & ONBOARDING UX',
+      desc: 'Diagnosing Step 2 drop-off and blank-canvas paralysis to compress time-to-first-value (TTFV) using intent templates, sample data, and progressive disclosure.',
     },
     {
       num: '03',
-      title: 'FIRST-FRAME HOOK ENGINEERING (1.5S THUMB-STOP)',
-      desc: 'Confronting consumer category friction head-on with contrarian truth angles ("Sunscreen shouldn’t look like white paint", "Cellular tension. Zero collar grease") that drive 48%+ 3-second hold rates.',
+      title: 'RAG, CITATIONS & TRUST DESIGN',
+      desc: 'Designing confidence thresholds, inline policy citations, and explicit abstention flows so users trust AI outputs in high-stakes workflows.',
     },
     {
       num: '04',
-      title: 'OMNICHANNEL DERIVATIVE SCALING',
-      desc: 'Structuring master visual captures that branch natively into Meta 1:1 square feeds, 4:5 sponsored portraits, 9:16 Instagram Reels, TikTok video feeds, and e-commerce hero banners with zero awkward cropping.',
+      title: 'LLM EVALUATION & COST ROUTING',
+      desc: 'Building golden eval sets and CI regression gates that measure faithfulness, formatting, and latency—enabling safe tiered model routing.',
     },
     {
       num: '05',
-      title: 'RAPID 72-HOUR COMMERCIAL STUDIO TURNAROUND',
-      desc: 'Replacing antiquated 6–8 week agency shoot bottlenecks and $50k+ overhead with agile 72-hour studio workflows delivering 25+ publication-grade commercial assets under the Witlyn standard.',
+      title: 'SYSTEMS & WORKFLOW AUTOMATION',
+      desc: 'Hands-on experience turning multi-week manual creative/operational bottlenecks into repeatable 72-hour human-in-the-loop production pipelines.',
     },
     {
       num: '06',
-      title: 'PAID-SOCIAL FORENSIC AD ACCOUNT AUDITING',
-      desc: 'Dissecting historical Meta & TikTok ad data to pinpoint creative fatigue drop-offs, hook decay rates, and ad spend leakage across top-of-funnel prospecting vs middle-of-funnel retargeting.',
-    },
-    {
-      num: '07',
-      title: 'PRESTIGE BRAND EQUITY DEFENSE',
-      desc: 'Ensuring aggressive direct-response conversion never compromises luxury prestige. We balance high-performance copywriting with refined editorial art direction and typographic rigor.',
-    },
-    {
-      num: '08',
-      title: 'COSMETIC SENSORY FRICTION DIAGNOSTICS',
-      desc: 'Diagnosing the hidden friction points that stop beauty buyers (chalky white casts, foundation pilling, midday shine breakthrough, sticky hair gloss traps) and scripting undeniable visual counters.',
-    },
-    {
-      num: '09',
-      title: 'DTC E-COMMERCE CONVERSION ALIGNMENT',
-      desc: 'Synchronizing paid social ad creative hooks directly with Product Detail Page (PDP) hero copy, driving higher first-visit cart conversion and increasing Average Order Value (AOV) via routine bundles.',
-    },
-    {
-      num: '10',
-      title: 'EXECUTIVE ADVISORY & IN-HOUSE TEAM ENABLEMENT',
-      desc: 'Working 1:1 with beauty founders and CMOs to build and install sustainable in-house creative pipelines—turning creative velocity into a compounding competitive moat.',
+      title: 'PRODUCT EXPERIMENTATION & ITERATION',
+      desc: 'Shipping fast, tracking where users click or abandon, and iterating in public based on behavioral telemetry rather than opinions.',
     },
   ]
 
   return (
     <div className="bg-[#050609] text-[#ece8e1] min-h-screen selection:bg-[#f4521c] selection:text-[#050609] pt-28 sm:pt-36">
-
       {/* ── Top Meta Bar ── */}
       <div className="container-luxury border-b border-[#292929] pb-4 mb-12">
         <div className="flex items-center justify-between">
           <span className="label-mono !text-[#f4521c] flex items-center gap-2">
             <span className="w-2 h-2 bg-[#f4521c]" />
-            IDX/05 — ABOUT
+            ABOUT // SAKIB ZIAD
           </span>
-          <span className="label-mono text-[#8a8a8a]">
-            FOUNDER &amp; CREATIVE STRATEGIST
-          </span>
+          <span className="label-mono text-[#8a8a8a]">AI PRODUCT MANAGER</span>
         </div>
       </div>
 
-      {/* ── Hero ──────────────────────────────────────────────────────────── */}
-      <section className="container-luxury pb-16 border-b border-[#292929]" aria-label="About Hero">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8 space-y-6">
-            <h1 className="font-inter font-black uppercase text-[clamp(2.5rem,6.2vw,5.5rem)] leading-[0.92] tracking-[-0.05em] text-[#ece8e1]">
+      {/* ── Hero Intro ── */}
+      <section className="pb-20 border-b border-[#292929]" aria-label="About Introduction">
+        <div className="container-luxury grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="font-inter font-black uppercase text-4xl sm:text-6xl text-[#ece8e1] tracking-[-0.05em] leading-[0.94]">
               <MaskText
                 immediate
-                delay={0.1}
                 lines={[
-                  <span key="1">CREATIVE DIRECTION</span>,
-                  <span key="2" className="text-[#f4521c]">IS AN AMPLIFIER,</span>,
-                  <span key="3">NOT DECORATION.</span>,
+                  'SYSTEMS THINKER.',
+                  <span key="accent" className="text-[#f4521c]">
+                    AI PRODUCT BUILDER.
+                  </span>,
                 ]}
               />
             </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-              className="font-inter text-base sm:text-lg md:text-xl font-medium text-[#bdb8b0] max-w-2xl leading-relaxed tracking-tight"
-            >
-              “I built Witlyn to prove that high-performance creative transforms cosmetics brands. I built this advisory practice to show founders how to think in commercial systems.”
-            </motion.p>
-          </div>
-
-          <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#292929] pt-6 lg:pt-0 lg:pl-8 space-y-4">
-            <span className="label-mono text-[#8a8a8a] block">// POSITIONING MEMORANDUM</span>
-            <p className="label-mono text-xs text-[#bdb8b0] leading-relaxed">
-              Sakib Ziad is the founder of Witlyn and an executive creative strategist advising high-growth beauty, skincare, and fragrance brands globally.
+            <p className="font-inter text-base sm:text-lg text-[#bdb8b0] leading-relaxed max-w-2xl">
+              I bridge user psychology, workflow architecture, and applied AI. My background spans
+              building automated creative production systems (Witlyn) and structuring AI products
+              around measurable human outcomes—fewer clicks, faster onboarding, and higher trust.
             </p>
-            <div className="pt-2">
-              <span className="label-mono !text-[#f4521c] text-xs">
-                FOUNDER OF WITLYN · COMMERCIAL DIRECTOR
-              </span>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Button asChild className="btn-acid h-11 px-6 rounded-none">
+                <Link href="/work" className="flex items-center gap-2">
+                  <span>READ CASE STUDIES</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 px-6 rounded-none border-[#292929] text-[#ece8e1] hover:border-[#f4521c]"
+              >
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                  <span>VIEW RÉSUMÉ</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </Button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── Portrait & 3 Core Beliefs ── */}
-      <section className="py-20 border-b border-[#292929] bg-[#0b0c10]" aria-label="Beliefs">
-        <div className="container-luxury">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-4">
-            <div className="lg:col-span-5">
-              <div className="border border-[#292929] bg-[#050609] p-2">
-                <SplitRevealImage
-                  src="/images/sakib-ziad.jpg"
-                  alt="Sakib Ziad photographed in studio"
-                  aspect="aspect-[4/5]"
-                  className="w-full"
+          <div className="lg:col-span-5">
+            <div className="border border-[#292929] bg-[#0b0c10] p-3">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#292929]">
+                <Image
+                  src="/images/sakib-ziad.jpeg"
+                  alt="Sakib Ziad"
+                  fill
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover object-top"
                 />
-                <div className="flex items-center justify-between pt-3 px-2 label-mono text-[10px] text-[#8a8a8a]">
-                  <span className="text-[#ece8e1]">SAKIB ZIAD</span>
-                  <span className="text-[#f4521c]">PORTRAIT / 2026</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center justify-between border-b border-[#292929] pb-4">
-                <span className="label-mono !text-[#f4521c]">CORE BELIEFS</span>
-                <span className="label-mono text-[#8a8a8a]">FIRST PRINCIPLES</span>
-              </div>
-
-              <div className="space-y-4">
-                {beliefs.map((b) => (
-                  <div
-                    key={b.num}
-                    className="border border-[#292929] bg-[#050609] p-6 space-y-3 hover:border-[#f4521c] transition-colors"
-                  >
-                    <div className="flex items-center justify-between border-b border-[#292929] pb-3">
-                      <span className="label-mono !text-[#f4521c]">BELIEF — {b.num}</span>
-                      <span className="label-mono text-[#8a8a8a]">0{b.num}/03</span>
-                    </div>
-                    <h3 className="font-inter font-black uppercase text-base sm:text-lg text-[#ece8e1] leading-snug">
-                      {b.title}
-                    </h3>
-                    <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">
-                      {b.body}
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Verified Credentials & Technical Stack ── */}
-      <section className="py-20 border-b border-[#292929] bg-[#07080c]" aria-label="Credentials">
+      {/* ── Beliefs ── */}
+      <section className="py-20 border-b border-[#292929] bg-[#0b0c10]" aria-label="Product Beliefs">
         <div className="container-luxury">
-          <div className="flex items-center justify-between border-b border-[#292929] pb-4 mb-10">
-            <span className="label-mono !text-[#f4521c]">ACADEMIC &amp; DIRECTORIAL CREDENTIALS</span>
-            <span className="label-mono text-[#8a8a8a]">OFFICIAL DOSSIER</span>
+          <div className="mb-10">
+            <span className="label-mono !text-[#f4521c] block mb-2">OPERATING THESIS</span>
+            <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1]">
+              HOW I APPROACH AI PRODUCTS
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="border border-[#292929] bg-[#0b0c10] p-6 space-y-3">
-              <span className="label-mono text-[#8a8a8a] text-[10px] block">ACADEMIC FOUNDATION</span>
-              <h3 className="font-inter font-black uppercase text-xl text-[#ece8e1]">
-                BSc in Artificial Intelligence
-              </h3>
-              <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">
-                Lincoln University College (2026). Specializing in computational vision systems, neural models, and AI workflow architecture.
-              </p>
-            </div>
-
-            <div className="border border-[#292929] bg-[#0b0c10] p-6 space-y-3">
-              <span className="label-mono text-[#8a8a8a] text-[10px] block">STUDIO LEADERSHIP</span>
-              <h3 className="font-inter font-black uppercase text-xl text-[#ece8e1]">
-                Founder &amp; Creative Director
-              </h3>
-              <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">
-                Witlyn Studio — dedicated commercial production lab directing AI-native campaigns for prestige beauty and skincare brands globally.
-              </p>
-            </div>
-
-            <div className="border border-[#292929] bg-[#0b0c10] p-6 space-y-3">
-              <span className="label-mono text-[#8a8a8a] text-[10px] block">DIRECTORIAL STACK</span>
-              <h3 className="font-inter font-black uppercase text-xl text-[#ece8e1]">
-                Production &amp; Post-Grading
-              </h3>
-              <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">
-                Midjourney v6, ComfyUI, Runway Gen-3, Luma Dream Machine, DaVinci Resolve Studio (Color &amp; Audio), Premiere Pro, Meta Ads Architecture.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 border border-[#292929] bg-[#050609] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="space-y-1">
-              <span className="label-mono !text-[#f4521c] text-[10px]">VERIFIED CANDIDATE RÉSUMÉ</span>
-              <p className="font-inter text-xs sm:text-sm text-[#ece8e1] font-bold">
-                Download official 1-page résumé detailing education, technical stack, and commercial background.
-              </p>
-            </div>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-acid h-11 px-6 font-bold text-xs uppercase tracking-wider flex items-center gap-2 rounded-none shrink-0"
-            >
-              <span>VIEW RÉSUMÉ (PDF)</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            {beliefs.map((b) => (
+              <div key={b.num} className="border border-[#292929] bg-[#050609] p-6 space-y-3">
+                <span className="font-mono text-xs text-[#f4521c] font-bold block">{b.num}</span>
+                <h3 className="font-inter font-black uppercase text-lg text-[#ece8e1]">{b.title}</h3>
+                <p className="font-inter text-sm text-[#bdb8b0] leading-relaxed">{b.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 border-b border-[#292929] bg-[#050609]" aria-label="Capabilities">
+      {/* ── Capabilities ── */}
+      <section className="py-20 border-b border-[#292929]" aria-label="Core Capabilities">
         <div className="container-luxury">
-          <div className="flex items-center justify-between border-b border-[#292929] pb-4 mb-10">
-            <span className="label-mono !text-[#f4521c]">TECHNICAL CAPABILITIES</span>
-            <span className="label-mono text-[#8a8a8a]">10 OPERATIONAL PILLARS</span>
+          <div className="mb-10">
+            <span className="label-mono !text-[#f4521c] block mb-2">CORE CAPABILITIES</span>
+            <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1]">
+              WHAT I BRING TO A PRODUCT TEAM
+            </h2>
           </div>
 
-          <div className="space-y-0">
-            {expertisePoints.map((ep) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {capabilities.map((cap) => (
               <div
-                key={ep.num}
-                className="border-b border-[#292929] py-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline hover:border-[#f4521c] transition-colors group"
+                key={cap.num}
+                className="border border-[#292929] bg-[#0b0c10] p-6 space-y-3 hover:border-[#f4521c]/60 transition-colors"
               >
-                <span className="md:col-span-2 label-mono text-[#8a8a8a] group-hover:text-[#f4521c] transition-colors">
-                  MOD — {ep.num}
+                <span className="font-mono text-xs text-[#f4521c] font-bold block">
+                  {cap.num} // CAPABILITY
                 </span>
-                <h3 className="md:col-span-5 font-inter font-black uppercase text-base sm:text-lg text-[#ece8e1] group-hover:text-[#f4521c] transition-colors">
-                  {ep.title}
+                <h3 className="font-inter font-bold uppercase text-base text-[#ece8e1]">
+                  {cap.title}
                 </h3>
-                <p className="md:col-span-5 font-inter text-xs text-[#8a8a8a] leading-relaxed">
-                  {ep.desc}
+                <p className="font-inter text-xs sm:text-sm text-[#8a8a8a] leading-relaxed">
+                  {cap.desc}
                 </p>
               </div>
             ))}
@@ -274,39 +182,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Bottom CTA ────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#0b0c10]" aria-label="About CTA">
-        <div className="container-luxury text-center max-w-3xl space-y-6">
-          <span className="label-mono !text-[#f4521c] block">
-            // APPLICATION REQUIRED · 3 PARTNER SLOTS
-          </span>
-          <h2 className="font-inter font-black uppercase text-3xl sm:text-5xl tracking-[-0.05em] text-[#ece8e1] leading-tight">
-            READY TO ARCHITECT YOUR BRAND'S CREATIVE EDGE?
+      {/* ── CTA ── */}
+      <section className="py-20 bg-[#0b0c10]" aria-label="Contact CTA">
+        <div className="container-luxury max-w-3xl text-center space-y-6">
+          <h2 className="font-inter font-black uppercase text-3xl sm:text-5xl text-[#ece8e1] tracking-[-0.04em]">
+            HIRING AN AI PRODUCT MANAGER?
           </h2>
-          <p className="font-inter text-sm sm:text-base text-[#bdb8b0] leading-relaxed">
-            I review all advisory applications personally within 48 business hours. Let's discuss your brand's bottlenecks and growth objectives.
+          <p className="font-inter text-sm sm:text-base text-[#bdb8b0]">
+            Let&apos;s talk about user friction, AI reliability, and shipping outcomes that matter.
           </p>
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild className="btn-acid h-12 px-8 rounded-none">
-              <Link href="/contact" className="flex items-center gap-2">
-                <span>APPLY FOR A STRATEGY CALL</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="h-12 px-8 rounded-none border-[#292929] text-[#ece8e1] hover:border-[#f4521c]">
-              <a href="/resume.pdf" download="Sakib_Ziad_Resume.pdf">
-                DOWNLOAD RÉSUMÉ (PDF)
-              </a>
-            </Button>
-            <Button asChild variant="outline" className="h-12 px-8 rounded-none border-[#292929] text-[#ece8e1] hover:border-[#f4521c]">
-              <Link href="/work">
-                EXPLORE CASE ARCHIVE
-              </Link>
-            </Button>
-          </div>
+          <Button asChild className="btn-acid h-12 px-8 rounded-none">
+            <Link href="/contact" className="flex items-center gap-2">
+              <span>GET IN TOUCH</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
         </div>
       </section>
-
     </div>
   )
 }

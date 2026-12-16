@@ -31,7 +31,7 @@ export function Footer() {
               Sakib Ziad
             </h2>
             <p className="font-inter text-sm font-semibold max-w-xs text-[#050609]/85 leading-snug">
-              Working between sensory conviction and rapid commercial systems for scaling beauty brands.
+              AI Product Manager building clear workflows, deterministic AI pipelines, and measurable user outcomes.
             </p>
           </div>
 
@@ -64,10 +64,9 @@ export function Footer() {
             </span>
             <ul className="space-y-1.5 font-bold uppercase tracking-wide">
               <li><Link href="/" className="hover:opacity-70 transition-opacity">HOME</Link></li>
-              <li><Link href="/work" className="hover:opacity-70 transition-opacity">WORK</Link></li>
-              <li><Link href="/consulting" className="hover:opacity-70 transition-opacity">ADVISORY</Link></li>
+              <li><Link href="/work" className="hover:opacity-70 transition-opacity">CASE STUDIES</Link></li>
+              <li><Link href="/insights" className="hover:opacity-70 transition-opacity">THINKING</Link></li>
               <li><Link href="/about" className="hover:opacity-70 transition-opacity">ABOUT</Link></li>
-              <li><Link href="/membership" className="hover:opacity-70 transition-opacity">MEMBERSHIP</Link></li>
               <li><Link href="/contact" className="hover:opacity-70 transition-opacity">CONTACT</Link></li>
               <li><a href="/resume.pdf" download="Sakib_Ziad_Resume.pdf" className="hover:opacity-70 transition-opacity">RÉSUMÉ (PDF)</a></li>
               <li className="pt-2"><Link href="/privacy" className="text-[10px] text-[#050609]/75 hover:opacity-100">PRIVACY POLICY</Link></li>
