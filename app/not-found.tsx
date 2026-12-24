@@ -1,63 +1,30 @@
-'use client';
-
-import Link from 'next/link';
+import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
-      {/* Gold decorative line */}
-      <div className="w-16 hr-gold mb-12" />
-
-      {/* Content */}
-      <div className="text-center max-w-lg">
-        {/* Eyebrow / error code */}
-        <p className="eyebrow text-gold mb-6 tracking-[0.2em]">404</p>
-
-        {/* Headline */}
-        <h1
-          className="font-fraunces text-ivory mb-5 leading-tight"
-          style={{ fontSize: 'clamp(2.5rem, 7vw, 4.5rem)' }}
-        >
-          This page doesn&rsquo;t exist.
-        </h1>
-
-        {/* Sub */}
-        <p className="font-inter text-ivory/40 text-lg mb-12 leading-relaxed">
-          But the work does.
+    <section className="journal-container py-24 sm:py-32">
+      <div className="max-w-[65ch] space-y-6">
+        <p className="journal-eyebrow">404 / PAGE NOT FOUND</p>
+        <h1 className="journal-h1">This page doesn&rsquo;t exist.</h1>
+        <p className="text-[#555D59] leading-relaxed">
+          The link may be outdated or the address may have been mistyped. You can head back to the
+          introduction or go straight to the projects.
         </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/"
-            className="
-              inline-flex items-center justify-center
-              px-8 py-3.5 min-w-[168px]
-              font-inter text-sm font-medium tracking-wide
-              bg-gold text-background
-              transition-opacity duration-300 hover:opacity-80
-            "
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-[#155847] text-[#FAF9F6] text-base font-medium hover:bg-[#0F4235] transition-colors"
           >
-            Back to Home
+            Home
           </Link>
-
           <Link
-            href="/work"
-            className="
-              inline-flex items-center justify-center
-              px-8 py-3.5 min-w-[168px]
-              font-inter text-sm font-medium tracking-wide
-              border border-ivory/20 text-ivory/70
-              transition-colors duration-300 hover:border-gold hover:text-gold
-            "
+            href="/projects"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 border border-[#D9DDD8] text-[#191B1A] text-base font-medium hover:border-[#155847] hover:text-[#155847] transition-colors"
           >
-            View the Work
+            Projects
           </Link>
         </div>
       </div>
-
-      {/* Bottom gold line */}
-      <div className="w-16 hr-gold mt-12" />
-    </main>
-  );
+    </section>
+  )
 }

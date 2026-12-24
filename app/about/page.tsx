@@ -1,204 +1,65 @@
-'use client'
-
-import React from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { MaskText } from '@/components/mask-text'
+import { ABOUT_CONTENT } from '@/lib/portfolio-content'
 
 export default function AboutPage() {
-  const beliefs = [
-    {
-      num: '01',
-      title: 'THINKING BEATS TEMPLATES',
-      body: 'Most AI products fail not because the underlying model is weak, but because nobody defined the user tension, the trust boundary, or the fastest path to first value.',
-    },
-    {
-      num: '02',
-      title: 'EVALS OVER VIBES',
-      body: 'Probabilistic systems cannot be managed with gut feelings. I treat prompts, retrieval, and model routing like production code—gated by golden datasets and clear latency/cost trade-offs.',
-    },
-    {
-      num: '03',
-      title: 'CONSTRAINTS CREATE CLARITY',
-      body: 'Users do not want a blank prompt box and 12 model sliders. Removing steps—7 clicks down to 4—turns intimidating AI capabilities into habits people actually keep.',
-    },
-  ]
-
-  const capabilities = [
-    {
-      num: '01',
-      title: '0-TO-1 AI PRODUCT DISCOVERY',
-      desc: 'Translating messy user workflows into structured AI interventions—identifying where deterministic rules beat LLMs and where generative systems create real leverage.',
-    },
-    {
-      num: '02',
-      title: 'ACTIVATION & ONBOARDING UX',
-      desc: 'Diagnosing Step 2 drop-off and blank-canvas paralysis to compress time-to-first-value (TTFV) using intent templates, sample data, and progressive disclosure.',
-    },
-    {
-      num: '03',
-      title: 'RAG, CITATIONS & TRUST DESIGN',
-      desc: 'Designing confidence thresholds, inline policy citations, and explicit abstention flows so users trust AI outputs in high-stakes workflows.',
-    },
-    {
-      num: '04',
-      title: 'LLM EVALUATION & COST ROUTING',
-      desc: 'Building golden eval sets and CI regression gates that measure faithfulness, formatting, and latency—enabling safe tiered model routing.',
-    },
-    {
-      num: '05',
-      title: 'SYSTEMS & WORKFLOW AUTOMATION',
-      desc: 'Hands-on experience turning multi-week manual creative/operational bottlenecks into repeatable 72-hour human-in-the-loop production pipelines.',
-    },
-    {
-      num: '06',
-      title: 'PRODUCT EXPERIMENTATION & ITERATION',
-      desc: 'Shipping fast, tracking where users click or abandon, and iterating in public based on behavioral telemetry rather than opinions.',
-    },
-  ]
-
   return (
-    <div className="bg-[#050609] text-[#ece8e1] min-h-screen selection:bg-[#f4521c] selection:text-[#050609] pt-28 sm:pt-36">
-      {/* ── Top Meta Bar ── */}
-      <div className="container-luxury border-b border-[#292929] pb-4 mb-12">
-        <div className="flex items-center justify-between">
-          <span className="label-mono !text-[#f4521c] flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#f4521c]" />
-            ABOUT // SAKIB ZIAD
-          </span>
-          <span className="label-mono text-[#8a8a8a]">AI PRODUCT MANAGER</span>
-        </div>
-      </div>
+    <article className="bg-[#FAF9F6] text-[#191B1A]">
+      <section className="journal-container pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 border-b border-[#D9DDD8]">
+        <div className="max-w-[65ch] space-y-6">
+          <p className="journal-eyebrow">{ABOUT_CONTENT.eyebrow}</p>
+          <h1 className="journal-h1">{ABOUT_CONTENT.headline}</h1>
 
-      {/* ── Hero Intro ── */}
-      <section className="pb-20 border-b border-[#292929]" aria-label="About Introduction">
-        <div className="container-luxury grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="font-inter font-black uppercase text-4xl sm:text-6xl text-[#ece8e1] tracking-[-0.05em] leading-[0.94]">
-              <MaskText
-                immediate
-                lines={[
-                  'SYSTEMS THINKER.',
-                  <span key="accent" className="text-[#f4521c]">
-                    AI PRODUCT BUILDER.
-                  </span>,
-                ]}
-              />
-            </h1>
-            <p className="font-inter text-base sm:text-lg text-[#bdb8b0] leading-relaxed max-w-2xl">
-              I bridge user psychology, workflow architecture, and applied AI. My background spans
-              building automated creative production systems (Witlyn) and structuring AI products
-              around measurable human outcomes—fewer clicks, faster onboarding, and higher trust.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Button asChild className="btn-acid h-11 px-6 rounded-none">
-                <Link href="/work" className="flex items-center gap-2">
-                  <span>READ CASE STUDIES</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 px-6 rounded-none border-[#292929] text-[#ece8e1] hover:border-[#f4521c]"
-              >
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                  <span>VIEW RÉSUMÉ</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="border border-[#292929] bg-[#0b0c10] p-3">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#292929]">
-                <Image
-                  src="/images/sakib-ziad.jpeg"
-                  alt="Sakib Ziad"
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Beliefs ── */}
-      <section className="py-20 border-b border-[#292929] bg-[#0b0c10]" aria-label="Product Beliefs">
-        <div className="container-luxury">
-          <div className="mb-10">
-            <span className="label-mono !text-[#f4521c] block mb-2">OPERATING THESIS</span>
-            <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1]">
-              HOW I APPROACH AI PRODUCTS
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {beliefs.map((b) => (
-              <div key={b.num} className="border border-[#292929] bg-[#050609] p-6 space-y-3">
-                <span className="font-mono text-xs text-[#f4521c] font-bold block">{b.num}</span>
-                <h3 className="font-inter font-black uppercase text-lg text-[#ece8e1]">{b.title}</h3>
-                <p className="font-inter text-sm text-[#bdb8b0] leading-relaxed">{b.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Capabilities ── */}
-      <section className="py-20 border-b border-[#292929]" aria-label="Core Capabilities">
-        <div className="container-luxury">
-          <div className="mb-10">
-            <span className="label-mono !text-[#f4521c] block mb-2">CORE CAPABILITIES</span>
-            <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1]">
-              WHAT I BRING TO A PRODUCT TEAM
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((cap) => (
-              <div
-                key={cap.num}
-                className="border border-[#292929] bg-[#0b0c10] p-6 space-y-3 hover:border-[#f4521c]/60 transition-colors"
-              >
-                <span className="font-mono text-xs text-[#f4521c] font-bold block">
-                  {cap.num} // CAPABILITY
-                </span>
-                <h3 className="font-inter font-bold uppercase text-base text-[#ece8e1]">
-                  {cap.title}
-                </h3>
-                <p className="font-inter text-xs sm:text-sm text-[#8a8a8a] leading-relaxed">
-                  {cap.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-20 bg-[#0b0c10]" aria-label="Contact CTA">
-        <div className="container-luxury max-w-3xl text-center space-y-6">
-          <h2 className="font-inter font-black uppercase text-3xl sm:text-5xl text-[#ece8e1] tracking-[-0.04em]">
-            HIRING AN AI PRODUCT MANAGER?
-          </h2>
-          <p className="font-inter text-sm sm:text-base text-[#bdb8b0]">
-            Let&apos;s talk about user friction, AI reliability, and shipping outcomes that matter.
+          <p className="text-[#191B1A] leading-[1.6]">
+            {ABOUT_CONTENT.introLead}{' '}
+            <span className="font-serif italic text-[1.4em] text-[#155847] px-1">
+              {ABOUT_CONTENT.introQuestion}
+            </span>{' '}
+            {ABOUT_CONTENT.introTail}
           </p>
-          <Button asChild className="btn-acid h-12 px-8 rounded-none">
-            <Link href="/contact" className="flex items-center gap-2">
-              <span>GET IN TOUCH</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
+
+          <p className="text-[#555D59] leading-[1.55]">{ABOUT_CONTENT.introSecond}</p>
         </div>
       </section>
-    </div>
+
+      <section className="journal-container py-12 sm:py-16 border-b border-[#D9DDD8]">
+        <div className="max-w-[65ch] space-y-8">
+          <h2 className="journal-h2">{ABOUT_CONTENT.journeyHeading}</h2>
+
+          <div className="space-y-8 divide-y divide-[#D9DDD8] border-t border-b border-[#D9DDD8]">
+            {ABOUT_CONTENT.journey.map((stage) => (
+              <section key={stage.title} className="pt-6 pb-2 space-y-2">
+                <h3 className="font-semibold text-lg sm:text-xl text-[#191B1A]">{stage.title}</h3>
+                <p className="text-[#555D59] leading-[1.55]">{stage.body}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="journal-container py-12 sm:py-16">
+        <div className="max-w-[65ch] space-y-6">
+          <h2 className="journal-h2">{ABOUT_CONTENT.aiHeading}</h2>
+          <p className="text-[#555D59] leading-[1.55]">{ABOUT_CONTENT.aiBody}</p>
+
+          <div className="pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
+            <Link
+              href={ABOUT_CONTENT.closingLinks[0].href}
+              className="journal-link min-h-[44px] inline-flex items-center"
+            >
+              {ABOUT_CONTENT.closingLinks[0].label}
+            </Link>
+            <span aria-hidden="true" className="text-[#D9DDD8]">
+              /
+            </span>
+            <Link
+              href={ABOUT_CONTENT.closingLinks[1].href}
+              className="journal-link min-h-[44px] inline-flex items-center"
+            >
+              {ABOUT_CONTENT.closingLinks[1].label}
+            </Link>
+          </div>
+        </div>
+      </section>
+    </article>
   )
 }

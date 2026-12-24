@@ -26,16 +26,17 @@ import { generateGapReport, type GapReportInput } from '@/lib/ai-report'
 const FROM_EMAIL =
   process.env.RESEND_FROM_EMAIL ?? 'Portfolio <onboarding@resend.dev>'
 const NOTIFICATION_EMAIL =
-  process.env.NOTIFICATION_EMAIL ?? 'witlyn@sakibziad.my'
+  process.env.NOTIFICATION_EMAIL ?? 'mdsakibziad@gmail.com'
 
 // ---------------------------------------------------------------------------
 // Validation schema
 // ---------------------------------------------------------------------------
 
 const ContactSchema = z.object({
-  type: z.enum(['general', 'consulting', 'membership']),
-  name: z.string().min(1, 'Name is required').max(200),
-  email: z.string().email('A valid email address is required'),
+  type: z.enum(['general', 'consulting', 'membership']).default('general'),
+  name: z.string().trim().min(1, 'Name is required').max(120, 'Name must be 120 characters or fewer'),
+  email: z.string().trim().email('A valid email address is required').max(254),
+  message: z.string().trim().max(4000, 'Message must be 4000 characters or fewer').optional(),
 })
 
 // ---------------------------------------------------------------------------
@@ -136,22 +137,28 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   let applicantConfirmed = false
 
   // 3. Send owner notification email
-  if (resend) {
-    try {
-      await resend.emails.send({
-        from: FROM_EMAIL,
-        to: NOTIFICATION_EMAIL,
-        subject: subjectFor(type, name),
-        html: contactNotificationEmail(body),
-      })
-      ownerNotified = true
-      console.log('[contact] Owner notification sent for:', email)
-    } catch (err) {
-      console.error('[contact] Failed to send owner notification:', err)
-    }
-  } else {
-    console.warn('[contact] RESEND_API_KEY not configured. Mocking success for demo / testing.')
+  if (!resend) {
+    return NextResponse.json(
+      {
+        success: false,
+        fallback: 'mailto',
+        error: 'Live email delivery is not configured. Please use your email app.',
+      },
+      { status: 503 }
+    )
+  }
+
+  try {
+    await resend.emails.send({
+      from: FROM_EMAIL,
+      to: NOTIFICATION_EMAIL,
+      subject: subjectFor(type, name),
+      html: contactNotificationEmail(body),
+    })
     ownerNotified = true
+    console.log('[contact] Owner notification sent for:', email)
+  } catch (err) {
+    console.error('[contact] Failed to send owner notification:', err)
   }
 
   // 4. Fire-and-forget Slack notification
