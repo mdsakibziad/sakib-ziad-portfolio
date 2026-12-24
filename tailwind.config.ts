@@ -36,6 +36,7 @@ const config: Config = {
         fraunces: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         inter:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
         mono:     ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        serif:    ['var(--font-serif)', 'Georgia', 'serif'],
       },
       fontSize: {
         // Display / hero scale

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Inter, IBM_Plex_Mono } from 'next/font/google'
+import { Inter, IBM_Plex_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
@@ -21,6 +21,14 @@ const plexMono = IBM_Plex_Mono({
   variable: '--font-mono',
   display: 'swap',
   weight: ['400', '500'],
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-serif',
+  display: 'swap',
+  weight: ['400'],
+  style: ['normal', 'italic'],
 })
 
 const websiteSchema = {
@@ -112,7 +120,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${plexMono.variable}`} style={{ colorScheme: 'dark' }}>
+    <html lang="en" className={`dark ${inter.variable} ${plexMono.variable} ${instrumentSerif.variable}`} style={{ colorScheme: 'dark' }}>
       <body className="min-h-screen bg-background text-ivory antialiased overflow-x-hidden">
         <>
           {/* Global JSON-LD Schema (Person & WebSite) */}

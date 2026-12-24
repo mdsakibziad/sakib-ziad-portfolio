@@ -50,16 +50,21 @@ export function Navigation() {
   }, [menuOpen])
 
   const toggleMenu = useCallback(() => setMenuOpen(prev => !prev), [])
+  const isLightHome = pathname === '/'
 
   return (
     <>
-      {/* ── Fixed Top Bar (Selora Exact Top Navigation) ───────────── */}
+      {/* ── Fixed Top Bar ─────────────────────────────────────────── */}
       <header
         className={cn(
-          'fixed top-0 inset-x-0 z-50 transition-colors duration-400',
-          scrolled
-            ? 'bg-[#050609]/95 backdrop-blur-md border-b border-[#292929]'
-            : 'bg-transparent border-b border-transparent'
+          'fixed top-0 inset-x-0 z-50 transition-colors duration-300',
+          isLightHome
+            ? scrolled
+              ? 'bg-[#faf9f6]/92 backdrop-blur-md border-b border-black/8'
+              : 'bg-transparent border-b border-transparent'
+            : scrolled
+              ? 'bg-[#050609]/95 backdrop-blur-md border-b border-[#292929]'
+              : 'bg-transparent border-b border-transparent'
         )}
         role="banner"
       >
@@ -68,32 +73,57 @@ export function Navigation() {
               className="flex items-center justify-between h-16 sm:h-20"
               aria-label="Primary navigation"
             >
-              {/* ── Left: Wordmark with staggered acid hover ── */}
+              {/* ── Left: Wordmark ── */}
               <Link
                 href="/"
                 className="group flex items-baseline gap-2 focus-visible:outline-none"
                 aria-label="Sakib Ziad — Home"
               >
-                <span className="font-inter font-black uppercase text-xl sm:text-2xl tracking-[-0.05em] text-[#ece8e1] flex">
-                  {'SAKIB ZIAD'.split('').map((char, index) => (
-                    <span
-                      key={index}
-                      className="inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:text-[#f4521c]"
-                      style={{ transitionDelay: `${index * 20}ms` }}
-                    >
-                      {char === ' ' ? '\u00A0' : char}
+                {isLightHome ? (
+                  <span className="font-inter font-bold text-lg sm:text-xl tracking-[-0.03em] text-[#141414]">
+                    Sakib Ziad<sup className="text-[11px] font-semibold ml-0.5">°</sup>
+                  </span>
+                ) : (
+                  <>
+                    <span className="font-inter font-black uppercase text-xl sm:text-2xl tracking-[-0.05em] text-[#ece8e1] flex">
+                      {'SAKIB ZIAD'.split('').map((char, index) => (
+                        <span
+                          key={index}
+                          className="inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:text-[#f4521c]"
+                          style={{ transitionDelay: `${index * 20}ms` }}
+                        >
+                          {char === ' ' ? '\u00A0' : char}
+                        </span>
+                      ))}
                     </span>
-                  ))}
-                </span>
-                <span className="label-mono hidden md:inline-block !text-[#8a8a8a] text-[10px]">
-                  // AI PRODUCT MANAGER
-                </span>
+                    <span className="label-mono hidden md:inline-block !text-[#8a8a8a] text-[10px]">
+                      // AI PRODUCT MANAGER
+                    </span>
+                  </>
+                )}
               </Link>
 
-              {/* ── Desktop Nav Links (Text-roll hover) ── */}
+              {/* ── Desktop Nav Links ── */}
               <div className="hidden lg:flex items-center gap-8 xl:gap-10">
                 {NAV_LINKS.map(({ label, href }) => {
                   const isActive = pathname === href || pathname.startsWith(`${href}/`)
+                  if (isLightHome) {
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        className={cn(
+                          'font-inter text-[13px] font-medium transition-colors pb-1 border-b',
+                          isActive
+                            ? 'text-[#141414] border-[#141414]'
+                            : 'text-[#5a5a5a] border-transparent hover:text-[#141414] hover:border-black/25'
+                        )}
+                        aria-current={isActive ? 'page' : undefined}
+                      >
+                        {label}
+                      </Link>
+                    )
+                  }
                   return (
                     <Link
                       key={href}
@@ -111,43 +141,65 @@ export function Navigation() {
                 })}
               </div>
 
-              {/* ── Desktop Right: Auth + Acid Action Button ── */}
-              <div className="hidden lg:flex items-center gap-6">
-                {currentUser ? (
-                  <Link
-                    href="/account"
-                    className="label-mono hover:!text-[#f4521c] flex items-center gap-1.5 transition-colors"
-                  >
-                    <span className="w-1.5 h-1.5 bg-[#f4521c]" />
-                    <span>{currentUser.user_metadata?.full_name?.split(' ')[0] || 'Account'}</span>
-                  </Link>
+              {/* ── Desktop Right: Auth + Action Button ── */}
+              <div className="hidden lg:flex items-center gap-4">
+                {isLightHome ? (
+                  <>
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-inter font-medium text-[#5a5a5a] hover:text-[#141414] transition-colors px-2 py-1.5"
+                    >
+                      Résumé
+                    </a>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#141414] text-[#faf9f6] hover:bg-[#2a2a2a] transition-colors h-10 px-5 text-xs font-inter font-medium shadow-sm"
+                    >
+                      <span>Get in touch</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </>
                 ) : (
-                  <Link
-                    href="/sign-in"
-                    className="text-xs font-mono uppercase font-bold text-[#ece8e1] px-4 py-2 border border-[#383838] bg-[#111216]/90 hover:border-[#f4521c] hover:text-[#f4521c] transition-all tracking-wider"
-                  >
-                    Sign In
-                  </Link>
+                  <>
+                    {currentUser ? (
+                      <Link
+                        href="/account"
+                        className="label-mono hover:!text-[#f4521c] flex items-center gap-1.5 transition-colors"
+                      >
+                        <span className="w-1.5 h-1.5 bg-[#f4521c]" />
+                        <span>{currentUser.user_metadata?.full_name?.split(' ')[0] || 'Account'}</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href="/sign-in"
+                        className="text-xs font-mono uppercase font-bold text-[#ece8e1] px-4 py-2 border border-[#383838] bg-[#111216]/90 hover:border-[#f4521c] hover:text-[#f4521c] transition-all tracking-wider"
+                      >
+                        Sign In
+                      </Link>
+                    )}
+
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hidden xl:flex text-xs font-mono uppercase font-bold text-[#ece8e1] px-3.5 py-2 border border-[#383838] bg-[#111216]/90 hover:border-[#f4521c] hover:text-[#f4521c] transition-all tracking-wider items-center gap-1.5"
+                      title="View official 1-page résumé"
+                    >
+                      <span>Résumé (PDF)</span>
+                      <ArrowUpRight className="h-3 w-3 text-[#f4521c]" />
+                    </a>
+
+                    <Link
+                      href="/contact"
+                      className="btn-acid h-10 px-5 text-xs font-bold"
+                    >
+                      <span>Get in Touch</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </>
                 )}
-
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden xl:flex text-xs font-mono uppercase font-bold text-[#ece8e1] px-3.5 py-2 border border-[#383838] bg-[#111216]/90 hover:border-[#f4521c] hover:text-[#f4521c] transition-all tracking-wider items-center gap-1.5"
-                  title="View official 1-page résumé"
-                >
-                  <span>Résumé (PDF)</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#f4521c]" />
-                </a>
-
-                <Link
-                  href="/contact"
-                  className="btn-acid h-10 px-5 text-xs font-bold"
-                >
-                  <span>Get in Touch</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
 
               {/* ── Mobile Menu Trigger ── */}
@@ -158,10 +210,15 @@ export function Navigation() {
                   aria-expanded={menuOpen}
                   aria-controls="mobile-nav-drawer"
                   aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                  className="h-10 px-3 border border-[#292929] bg-[#0b0c10] text-[#ece8e1] label-mono flex items-center gap-2 hover:border-[#f4521c] transition-colors"
+                  className={cn(
+                    'h-10 px-4 flex items-center gap-2 transition-colors text-xs font-medium',
+                    isLightHome
+                      ? 'rounded-full border border-black/15 bg-white text-[#141414] hover:border-black/40'
+                      : 'border border-[#292929] bg-[#0b0c10] text-[#ece8e1] label-mono hover:border-[#f4521c]'
+                  )}
                 >
-                  <span>{menuOpen ? 'CLOSE' : 'MENU'}</span>
-                  <div className="w-1.5 h-1.5 bg-[#f4521c]" />
+                  <span>{menuOpen ? 'Close' : 'Menu'}</span>
+                  <div className={cn('w-1.5 h-1.5 rounded-full', isLightHome ? 'bg-[#141414]' : 'bg-[#f4521c] rounded-none')} />
                 </button>
               </div>
             </nav>
