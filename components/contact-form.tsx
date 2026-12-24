@@ -5,13 +5,13 @@ import { CONTACT_CONTENT, SITE_CONFIG } from '@/lib/portfolio-content'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function ContactForm() {
+export function ContactForm({ canSend = false }: { canSend?: boolean }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [honeypot, setHoneypot] = useState('')
 
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'mailto_fallback'>('idle')
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'mailto_fallback'>(canSend ? 'idle' : 'mailto_fallback')
   const [fieldError, setFieldError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
 
@@ -43,6 +43,7 @@ export function ContactForm() {
 
     const err = validate()
     if (err) {
+      if(status !== 'mailto_fallback') setStatus('idle')
       setFieldError(err)
       return
     }
@@ -98,12 +99,12 @@ export function ContactForm() {
   }
 
   return (
-    <div className="border border-[#D9DDD8] bg-[#FAF9F6] p-6 sm:p-8 space-y-6">
+    <div className="min-w-0 border border-[#D9DDD8] bg-white p-5 sm:p-8 space-y-6">
       <h2 className="font-serif text-3xl text-[#191B1A] font-normal">
         {CONTACT_CONTENT.form.heading}
       </h2>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} method="post" action="/api/contact" noValidate className="space-y-5">
         {/* Honeypot */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="contact-company-website">Leave this blank</label>

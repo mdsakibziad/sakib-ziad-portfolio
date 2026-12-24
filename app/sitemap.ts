@@ -1,9 +1,11 @@
+import { notes } from '@/lib/notes'
 import type { MetadataRoute } from 'next'
 import { SITE_CONFIG } from '@/lib/portfolio-content'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const routes = [
+    ...['/writing',...notes.map(n=>'/writing/'+n.slug)].map(path=>({path,priority:0.7,changeFrequency:'monthly' as const})),
     { path: '/', priority: 1.0, changeFrequency: 'weekly' as const },
     { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/projects', priority: 0.9, changeFrequency: 'weekly' as const },

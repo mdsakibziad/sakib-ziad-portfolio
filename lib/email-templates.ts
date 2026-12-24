@@ -48,7 +48,7 @@ function shell(title: string, body: string): string {
           <tr>
             <td style="padding:20px 40px 28px;border-top:1px solid ${BORDER};text-align:center;">
               <p style="margin:0;font-size:12px;color:${TEXT_MUTED};">
-                © ${new Date().getFullYear()} Sakib Ziad · witlyn.com
+                © ${new Date().getFullYear()} Sakib Ziad · sakibziad.my
               </p>
             </td>
           </tr>
@@ -167,7 +167,7 @@ export function confirmationEmail(name: string, type: string): string {
   }
   const label = typeLabels[type] ?? 'submission'
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://witlyn.com'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sakibziad.my'
 
   const body = `
     ${heading(`Thank you, ${escHtml(name)}.`)}
@@ -176,12 +176,12 @@ export function confirmationEmail(name: string, type: string): string {
     ${paragraph(`I read every submission personally. You can expect a thoughtful response within <strong>48 hours</strong> — usually sooner.`)}
     ${paragraph(`In the meantime, feel free to explore:`)}
     <ul style="margin:0 0 20px;padding-left:20px;font-size:15px;line-height:2;color:${TEXT_MAIN};">
-      <li><a href="${escHtml(siteUrl)}/work" style="color:${BRAND_COLOR};text-decoration:none;">Selected Work</a> — case studies and results</li>
+      <li><a href="${escHtml(siteUrl)}/projects" style="color:${BRAND_COLOR};text-decoration:none;">Selected Work</a> — case studies and results</li>
       <li><a href="${escHtml(siteUrl)}/about" style="color:${BRAND_COLOR};text-decoration:none;">About</a> — background and approach</li>
     </ul>
     ${divider()}
     ${paragraph(`Talk soon,<br /><strong>— Sakib Ziad</strong>`)}
-    ${mutedParagraph(`AI Creative Strategist · Beauty & Skincare`)}
+    ${mutedParagraph(`AI Product Manager`)}
   `
   return shell(`We received your ${label}, ${name}`, body)
 }
@@ -239,7 +239,7 @@ export function gapReportOwnerEmail(
 export function gapReportProspectEmail(brandName: string, report: GapReport): string {
   const calLink =
     process.env.NEXT_PUBLIC_CAL_LINK ??
-    `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://witlyn.com'}/contact`
+    `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sakibziad.my'}/contact`
 
   // Show first 2 gaps as teasers (truncate description at 120 chars)
   const teaserGaps = report.gaps.slice(0, 2).map((g, i) => {
@@ -274,7 +274,7 @@ export function gapReportProspectEmail(brandName: string, report: GapReport): st
     ${ctaButton('Book Your Strategy Call →', calLink)}
     ${divider()}
     ${paragraph(`— Sakib Ziad`)}
-    ${mutedParagraph(`AI Creative Strategist · Beauty & Skincare`)}
+    ${mutedParagraph(`AI Product Manager`)}
   `
   return shell(`Your AI Gap Report for ${brandName} is ready`, body)
 }
@@ -287,7 +287,7 @@ export function gapReportProspectEmail(brandName: string, report: GapReport): st
  * Welcome email for new newsletter / waitlist subscribers.
  */
 export function subscribeConfirmationEmail(email: string): string {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://witlyn.com'
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sakibziad.my'
 
   const body = `
     ${heading(`You're on the list.`)}
@@ -302,10 +302,10 @@ export function subscribeConfirmationEmail(email: string): string {
     ${paragraph(`No noise. No weekly newsletters for the sake of it. Only when there's something worth sharing.`)}
     ${divider()}
     <p style="margin:0 0 8px;font-size:14px;color:${TEXT_MUTED};">Want to explore in the meantime?</p>
-    ${ctaButton('View Selected Work →', `${siteUrl}/work`)}
+    ${ctaButton('View Selected Work →', `${siteUrl}/projects`)}
     ${divider()}
     ${paragraph(`— Sakib Ziad`)}
-    ${mutedParagraph(`AI Creative Strategist · Beauty & Skincare`)}
+    ${mutedParagraph(`AI Product Manager`)}
   `
   return shell("You're on the list — Sakib Ziad", body)
 }

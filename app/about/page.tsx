@@ -1,65 +1,28 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { ABOUT_CONTENT } from '@/lib/portfolio-content'
+import { ArrowRight } from 'lucide-react'
+import { ABOUT_CONTENT as about, SITE_CONFIG } from '@/lib/portfolio-content'
+import { Invitation, Resume } from '@/components/portfolio'
 
-export default function AboutPage() {
-  return (
-    <article className="bg-[#FAF9F6] text-[#191B1A]">
-      <section className="journal-container pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 border-b border-[#D9DDD8]">
-        <div className="max-w-[65ch] space-y-6">
-          <p className="journal-eyebrow">{ABOUT_CONTENT.eyebrow}</p>
-          <h1 className="journal-h1">{ABOUT_CONTENT.headline}</h1>
-
-          <p className="text-[#191B1A] leading-[1.6]">
-            {ABOUT_CONTENT.introLead}{' '}
-            <span className="font-serif italic text-[1.4em] text-[#155847] px-1">
-              {ABOUT_CONTENT.introQuestion}
-            </span>{' '}
-            {ABOUT_CONTENT.introTail}
-          </p>
-
-          <p className="text-[#555D59] leading-[1.55]">{ABOUT_CONTENT.introSecond}</p>
+export default function AboutPage(){
+  return <article className="folio">
+    <div className="journal-container">
+      <section className="story band">
+        <div><p className="label">About Sakib</p><h1>I came to product <em>through sales.</em></h1>
+          <p className="lead">{about.introLead} <em>{about.introQuestion}</em> {about.introTail}</p>
+          <p className="lead">{about.introSecond}</p>
+          <div className="actions"><Resume/><Link className="inlineLink" href="/projects">Explore my projects <ArrowRight size={16}/></Link></div>
         </div>
+        <div className="headshot"><Image src={SITE_CONFIG.portraitPath} alt={SITE_CONFIG.portraitAlt} width={510} height={600} sizes="(max-width:760px) 85vw, 390px" priority/></div>
       </section>
-
-      <section className="journal-container py-12 sm:py-16 border-b border-[#D9DDD8]">
-        <div className="max-w-[65ch] space-y-8">
-          <h2 className="journal-h2">{ABOUT_CONTENT.journeyHeading}</h2>
-
-          <div className="space-y-8 divide-y divide-[#D9DDD8] border-t border-b border-[#D9DDD8]">
-            {ABOUT_CONTENT.journey.map((stage) => (
-              <section key={stage.title} className="pt-6 pb-2 space-y-2">
-                <h3 className="font-semibold text-lg sm:text-xl text-[#191B1A]">{stage.title}</h3>
-                <p className="text-[#555D59] leading-[1.55]">{stage.body}</p>
-              </section>
-            ))}
-          </div>
-        </div>
+      <section className="split band ruled">
+        <div><p className="label">Experience</p><h2>{about.journeyHeading}.</h2></div>
+        <ol className="rows">{about.journey.map((j,i)=><li key={j.title}><span className="micro">0{i+1}</span><div><h3>{j.title}</h3><p>{j.body}</p></div></li>)}</ol>
       </section>
-
-      <section className="journal-container py-12 sm:py-16">
-        <div className="max-w-[65ch] space-y-6">
-          <h2 className="journal-h2">{ABOUT_CONTENT.aiHeading}</h2>
-          <p className="text-[#555D59] leading-[1.55]">{ABOUT_CONTENT.aiBody}</p>
-
-          <div className="pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
-            <Link
-              href={ABOUT_CONTENT.closingLinks[0].href}
-              className="journal-link min-h-[44px] inline-flex items-center"
-            >
-              {ABOUT_CONTENT.closingLinks[0].label}
-            </Link>
-            <span aria-hidden="true" className="text-[#D9DDD8]">
-              /
-            </span>
-            <Link
-              href={ABOUT_CONTENT.closingLinks[1].href}
-              className="journal-link min-h-[44px] inline-flex items-center"
-            >
-              {ABOUT_CONTENT.closingLinks[1].label}
-            </Link>
-          </div>
-        </div>
+      <section className="split band ruled">
+        <div><p className="label">Education & tools</p><h2>{about.aiHeading}.</h2></div>
+        <div className="proseBox"><p>{about.aiBody}</p><Link className="inlineLink" href="/now">What I’m learning now <ArrowRight size={16}/></Link></div>
       </section>
-    </article>
-  )
+    </div><Invitation/>
+  </article>
 }

@@ -20,6 +20,7 @@ export const SITE_CONFIG = {
     { label: 'About', href: '/about' },
     { label: 'Projects', href: '/projects' },
     { label: 'Now', href: '/now' },
+    { label: 'Writing', href: '/writing' },
     { label: 'Contact', href: '/contact' },
   ] as const,
   footer: {
@@ -68,6 +69,16 @@ export const SEO_METADATA: Record<
     description:
       'Get in touch about remote product roles, AI implementation or a workflow your team wants to improve.',
   },
+}
+
+export function pageMeta(path: string, copy: SeoMeta) {
+  const image = SITE_CONFIG.origin + '/opengraph-image'
+  return {
+    ...copy,
+    alternates: { canonical: path },
+    openGraph: { ...copy, url: path, siteName: SITE_CONFIG.name, images: [image] },
+    twitter: { ...copy, card: 'summary_large_image' as const, images: [image] },
+  }
 }
 
 export const HOME_CONTENT = {

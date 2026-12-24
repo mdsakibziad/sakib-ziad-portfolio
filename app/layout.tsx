@@ -1,7 +1,12 @@
+import { Ask } from '@/components/ask'
+import './ask.css'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Inter, IBM_Plex_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
+import './folio.css'
+import './pages.css'
+import './cases.css'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { StructuredData } from '@/components/structured-data'
@@ -143,6 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
 
         <Footer />
+        <Ask ai={process.env.PORTFOLIO_AI === 'enabled' && Boolean(process.env.OPENAI_API_KEY)} />
       </body>
     </html>
   )
