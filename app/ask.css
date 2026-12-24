@@ -1,0 +1,9 @@
+.askButton{position:fixed;right:19px;bottom:20px;display:flex;gap:9px;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:10px 16px;border-radius:26px;background:#123f35;color:white;box-shadow:0 4px 19px #13272326;font-size:14px;z-index:30;border:1px solid #ffffff55}
+.askButton:hover{background:#0e3028}
+.askPanel{position:fixed;inset:auto 20px 20px auto;width:min(440px,calc(100% - 40px));max-width:none;max-height:calc(100dvh - 40px);padding:24px;color:#192923;background:#faf9f6;margin:0;overflow-y:auto;border-radius:8px}
+.askPanel::backdrop{background:rgb(15 35 30 / 38%)}
+.suggest{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-size:15px;width:100%;min-height:44px;padding:7px 0;color:#124e41;border-bottom:1px solid #d6d9d1}
+.suggest:hover{text-decoration:underline}
+body>footer,#root>footer{padding-bottom:50px}
+@media(max-width:1300px){.askButton span{display:none}.askButton{padding:0;right:12px;bottom:12px}}
+@media(max-width:530px){.askPanel{inset:auto 10px 10px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);padding:18px}.askPanel h2{font-size:28px}}

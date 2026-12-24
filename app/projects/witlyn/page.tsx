@@ -1,94 +1,41 @@
-import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { SEO_METADATA, SITE_CONFIG, WITLYN_CASE_CONTENT } from '@/lib/portfolio-content'
+import { ArrowRight } from 'lucide-react'
+import { WITLYN_CASE_CONTENT as study, SEO_METADATA, pageMeta } from '@/lib/portfolio-content'
+import { Heading } from '@/components/portfolio'
 
-export const metadata: Metadata = {
-  title: SEO_METADATA.witlyn.title,
-  description: SEO_METADATA.witlyn.description,
-  alternates: { canonical: `${SITE_CONFIG.origin}/projects/witlyn` },
-  openGraph: {
-    title: SEO_METADATA.witlyn.title,
-    description: SEO_METADATA.witlyn.description,
-    url: `${SITE_CONFIG.origin}/projects/witlyn`,
-  },
-}
+export const metadata = pageMeta('/projects/witlyn', SEO_METADATA.witlyn)
 
-export default function WitlynCasePage() {
-  return (
-    <article className="bg-[#FAF9F6] text-[#191B1A]">
-      <div className="journal-container pt-10 sm:pt-14 pb-16 sm:pb-24">
-        <div className="max-w-[65ch] space-y-12">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="text-sm text-[#555D59] flex items-center gap-2">
-            <Link href="/projects" className="journal-link min-h-[44px] inline-flex items-center">
-              Projects
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-[#191B1A]">
-              Witlyn
-            </span>
-          </nav>
+const frames=[
+  {src:'solae/editorial/solae-photo-01',alt:'Solaé serum in a shaft of warm light',note:'Morning light sets the time of day. I still need to be able to read the brand on the bottle.'},
+  {src:'lipea/editorial/lipea-photo-03',alt:'Lipéa packaging with a drop of glossy serum',note:'A close-up shows the finish. It cannot prove how the serum feels on someone’s lips.'},
+  {src:'aura-purify/studio/aura-product-06',alt:'Amber cleanser becoming milky on a pale surface',note:'The change in texture is visible next to the pump. That connection matters more than a dramatic background.'},
+]
 
-          {/* Header */}
-          <header className="space-y-5 border-b border-[#D9DDD8] pb-10">
-            <p className="journal-eyebrow">{WITLYN_CASE_CONTENT.eyebrow}</p>
-            <h1 className="journal-h1">{WITLYN_CASE_CONTENT.headline}</h1>
-            <p className="text-[#555D59] leading-[1.55]">{WITLYN_CASE_CONTENT.intro}</p>
-          </header>
-
-          {/* The problem */}
-          <section className="space-y-3">
-            <h2 className="journal-h2">{WITLYN_CASE_CONTENT.problemHeading}</h2>
-            <p className="text-[#555D59] leading-[1.55]">{WITLYN_CASE_CONTENT.problemBody}</p>
-          </section>
-
-          {/* Three decisions from the work (typographic subsections) */}
-          <section className="space-y-6 border-t border-b border-[#D9DDD8] py-10">
-            <h2 className="journal-h2">{WITLYN_CASE_CONTENT.decisionsHeading}</h2>
-
-            <div className="space-y-8 divide-y divide-[#D9DDD8]">
-              {WITLYN_CASE_CONTENT.decisions.map((decision) => (
-                <section key={decision.brand} className="pt-6 first:pt-0 space-y-2">
-                  <h3 className="font-semibold text-lg sm:text-xl text-[#191B1A]">
-                    <span>{decision.brand}</span>
-                    <span aria-hidden="true" className="text-[#D9DDD8] mx-2">
-                      /
-                    </span>
-                    <span>{decision.title}</span>
-                  </h3>
-                  <p className="text-[#555D59] leading-[1.55]">{decision.body}</p>
-                </section>
-              ))}
-            </div>
-          </section>
-
-          {/* What I checked before approval */}
-          <section className="space-y-3">
-            <h2 className="journal-h2">{WITLYN_CASE_CONTENT.reviewHeading}</h2>
-            <p className="text-[#555D59] leading-[1.55]">{WITLYN_CASE_CONTENT.reviewBody}</p>
-          </section>
-
-          {/* What I can measure */}
-          <section className="space-y-3 border-b border-[#D9DDD8] pb-10">
-            <h2 className="journal-h2">{WITLYN_CASE_CONTENT.measureHeading}</h2>
-            <p className="text-[#555D59] leading-[1.55]">{WITLYN_CASE_CONTENT.measureBody}</p>
-          </section>
-
-          {/* Next Project */}
-          <footer className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
-            <span className="text-[#555D59]">{WITLYN_CASE_CONTENT.nextLink.prefix}</span>
-            <span aria-hidden="true" className="text-[#D9DDD8]">
-              /
-            </span>
-            <Link
-              href={WITLYN_CASE_CONTENT.nextLink.href}
-              className="journal-link min-h-[44px] inline-flex items-center"
-            >
-              {WITLYN_CASE_CONTENT.nextLink.label}
-            </Link>
-          </footer>
-        </div>
-      </div>
-    </article>
-  )
+export default function WitlynPage(){
+  return <article className="folio journal-container storyPage">
+    <Link className="inlineLink" href="/projects">← All projects</Link>
+    <Heading tag={study.eyebrow} title={study.headline} intro={study.intro}/>
+    <dl className="facts">
+      <div><dt className="micro">My role</dt><dd>Founder & creative lead</dd></div>
+      <div><dt className="micro">Scope</dt><dd>5 campaigns · 135+ assets</dd></div>
+      <div><dt className="micro">Status</dt><dd>Independent portfolio work</dd></div>
+    </dl>
+    <section className="band split"><h2>{study.problemHeading}</h2><p className="proseBox">{study.problemBody}</p></section>
+    <h2 className="ruled pt-12">{study.decisionsHeading}</h2>
+    {study.decisions.map((d,i)=><section className="frame" key={d.brand}>
+      <div className="shot"><Image src={'/images/'+frames[i].src+'.jpg'} alt={frames[i].alt} fill sizes="(max-width:760px) 93vw, 465px"/></div>
+      <div><p className="label">0{i+1} &nbsp; / &nbsp; {d.brand}</p><h3>{d.title}</h3>
+      <p className="lead">{d.body}</p>
+      <div className="mt-7 border-l-2 border-[#376b58] pl-5"><p className="micro">Review note</p>
+      <p className="text-[17px] mt-2">{frames[i].note}</p></div></div>
+    </section>)}
+    <section className="split ruled py-12"><h2>{study.reviewHeading}</h2>
+      <div className="proseBox"><p>{study.reviewBody}</p><p className="mt-4">I’d keep the original brief beside the generated image. If a label changes or a shot implies a stronger claim, the frame goes back for another pass.</p></div>
+    </section>
+    <section className="split ruled py-12"><h2>{study.measureHeading}</h2>
+      <div className="proseBox"><p>{study.measureBody}</p><p className="mt-4">I don’t have live campaign data. The asset count describes the scope of the work.</p></div>
+    </section>
+    <Link className="action" href={study.nextLink.href}>Next project · Client Follow-Up <ArrowRight size={17}/></Link>
+  </article>
 }

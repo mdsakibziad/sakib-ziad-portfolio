@@ -15,6 +15,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/work', destination: '/projects', permanent: false },
+      { source: '/work/:campaign+', destination: '/projects/witlyn', permanent: false },
+      { source: '/consulting', destination: '/contact', permanent: false },
+      { source: '/membership', destination: '/contact', permanent: false },
+      { source: '/insights', destination: '/writing', permanent: false },
       {
         source: '/resume',
         destination: '/resume.pdf',

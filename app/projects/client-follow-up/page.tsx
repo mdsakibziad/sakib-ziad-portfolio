@@ -1,118 +1,36 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CLIENT_FOLLOW_UP_CONTENT, SEO_METADATA, SITE_CONFIG } from '@/lib/portfolio-content'
+import { ArrowUpRight } from 'lucide-react'
+import { CLIENT_FOLLOW_UP_CONTENT as concept, SEO_METADATA, pageMeta } from '@/lib/portfolio-content'
+import { Heading } from '@/components/portfolio'
+import { ReviewExample } from '@/components/review-example'
 
-export const metadata: Metadata = {
-  title: SEO_METADATA.clientFollowUp.title,
-  description: SEO_METADATA.clientFollowUp.description,
-  alternates: { canonical: `${SITE_CONFIG.origin}/projects/client-follow-up` },
-  openGraph: {
-    title: SEO_METADATA.clientFollowUp.title,
-    description: SEO_METADATA.clientFollowUp.description,
-    url: `${SITE_CONFIG.origin}/projects/client-follow-up`,
-  },
-}
+export const metadata = pageMeta('/projects/client-follow-up', SEO_METADATA.clientFollowUp)
 
-export default function ClientFollowUpPage() {
-  return (
-    <article className="bg-[#FAF9F6] text-[#191B1A]">
-      <div className="journal-container pt-10 sm:pt-14 pb-16 sm:pb-24">
-        <div className="max-w-[65ch] space-y-12">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="text-sm text-[#555D59] flex items-center gap-2">
-            <Link href="/projects" className="journal-link min-h-[44px] inline-flex items-center">
-              Projects
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-[#191B1A]">
-              Client Follow-Up
-            </span>
-          </nav>
-
-          {/* Header */}
-          <header className="space-y-5 border-b border-[#D9DDD8] pb-10">
-            <p className="journal-eyebrow">{CLIENT_FOLLOW_UP_CONTENT.eyebrow}</p>
-            <h1 className="journal-h1">{CLIENT_FOLLOW_UP_CONTENT.headline}</h1>
-            <p className="text-[#555D59] leading-[1.55]">{CLIENT_FOLLOW_UP_CONTENT.intro}</p>
-          </header>
-
-          {/* The mistake I'd design around */}
-          <section className="space-y-5">
-            <h2 className="journal-h2">{CLIENT_FOLLOW_UP_CONTENT.mistakeHeading}</h2>
-
-            <blockquote className="border-l-2 border-[#191B1A] pl-5 py-1 space-y-1">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#555D59]">
-                {CLIENT_FOLLOW_UP_CONTENT.clientNoteLabel}
-              </p>
-              <p className="font-serif italic text-xl sm:text-2xl text-[#191B1A] leading-snug">
-                {CLIENT_FOLLOW_UP_CONTENT.clientNoteQuote}
-              </p>
-            </blockquote>
-
-            <p className="text-[#555D59] leading-[1.55]">
-              {CLIENT_FOLLOW_UP_CONTENT.mistakeBody}
-            </p>
-          </section>
-
-          {/* What the first version would do */}
-          <section className="space-y-5 border-t border-b border-[#D9DDD8] py-10">
-            <h2 className="journal-h2">{CLIENT_FOLLOW_UP_CONTENT.firstVersionHeading}</h2>
-            <p className="text-[#555D59] leading-[1.55]">
-              {CLIENT_FOLLOW_UP_CONTENT.firstVersionBody}
-            </p>
-
-            <blockquote className="border-l-2 border-[#155847] pl-5 py-1 space-y-1">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#155847]">
-                {CLIENT_FOLLOW_UP_CONTENT.suggestedReplyLabel}
-              </p>
-              <p className="font-serif italic text-xl sm:text-2xl text-[#155847] leading-snug">
-                {CLIENT_FOLLOW_UP_CONTENT.suggestedReplyQuote}
-              </p>
-            </blockquote>
-          </section>
-
-          {/* Where I'd use AI */}
-          <section className="space-y-3">
-            <h2 className="journal-h2">{CLIENT_FOLLOW_UP_CONTENT.whereAiHeading}</h2>
-            <p className="text-[#555D59] leading-[1.55]">
-              {CLIENT_FOLLOW_UP_CONTENT.whereAiBody}
-            </p>
-          </section>
-
-          {/* How I'd test the idea */}
-          <section className="space-y-6 border-t border-b border-[#D9DDD8] py-10">
-            <h2 className="journal-h2">{CLIENT_FOLLOW_UP_CONTENT.testHeading}</h2>
-
-            <div className="space-y-8 divide-y divide-[#D9DDD8]">
-              {CLIENT_FOLLOW_UP_CONTENT.tests.map((test) => (
-                <section key={test.title} className="pt-6 first:pt-0 space-y-2">
-                  <h3 className="font-semibold text-lg sm:text-xl text-[#191B1A]">{test.title}</h3>
-                  <p className="text-[#555D59] leading-[1.55]">{test.body}</p>
-                </section>
-              ))}
-            </div>
-          </section>
-
-          {/* Closing links */}
-          <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
-            <Link
-              href={CLIENT_FOLLOW_UP_CONTENT.closingLinks[0].href}
-              className="journal-link min-h-[44px] inline-flex items-center"
-            >
-              {CLIENT_FOLLOW_UP_CONTENT.closingLinks[0].label}
-            </Link>
-            <span aria-hidden="true" className="text-[#D9DDD8]">
-              /
-            </span>
-            <Link
-              href={CLIENT_FOLLOW_UP_CONTENT.closingLinks[1].href}
-              className="journal-link min-h-[44px] inline-flex items-center"
-            >
-              {CLIENT_FOLLOW_UP_CONTENT.closingLinks[1].label}
-            </Link>
-          </footer>
-        </div>
-      </div>
-    </article>
-  )
+export default function ClientFollowUp(){
+  return <article className="folio journal-container storyPage">
+    <Link className="inlineLink" href="/projects">← All projects</Link>
+    <Heading tag={concept.eyebrow} title={concept.headline} intro={concept.intro}/>
+    <dl className="facts">
+      <div><dt className="micro">For</dt><dd>Agency account managers</dd></div>
+      <div><dt className="micro">My role</dt><dd>Product design & evaluation plan</dd></div>
+      <div><dt className="micro">Status</dt><dd>Concept · Untested</dd></div>
+    </dl>
+    <section className="split band"><h2>{concept.mistakeHeading}</h2>
+      <div className="proseBox"><blockquote className="serif text-3xl text-[#155847] mb-4">“Friday would be ideal. Can your designer check?”</blockquote>{concept.mistakeBody}</div>
+    </section>
+    <ReviewExample/>
+    <section className="band split">
+      <div><p className="label">Proposed workflow</p><h2>{concept.firstVersionHeading}</h2><p className="lead">{concept.firstVersionBody}</p></div>
+      <ol className="rows">{[
+        ['Extract the evidence','Ask a language model for each task, owner and date, along with the exact phrase that supports it. Leave missing fields blank.'],
+        ['Check the commitment','Match each quote against the source. Keep dates out of the agreed list until a person confirms them.'],
+        ['Review the reply','Show source and draft together. Let the account manager edit, remove or confirm a date and send the reply manually.']
+      ].map(([title,body],i)=><li key={title}><span className="micro">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+    </section>
+    <section className="split ruled py-12"><div><p className="label">Evaluation plan</p><h2>{concept.testHeading}</h2></div>
+      <div className="space-y-8">{concept.tests.map(t=><div key={t.title}><h3>{t.title}</h3><p className="lead">{t.body}</p></div>)}
+      <p className="proseBox">I’d record review time per recap, count missed actions and flag every unsupported promise. The first test would include tentative dates, changed deadlines and unnamed owners.</p></div>
+    </section>
+    <div className="actions"><Link className="action" href="/contact">Discuss this idea <ArrowUpRight size={16}/></Link><Link className="inlineLink" href="/projects">Back to projects</Link></div>
+  </article>
 }

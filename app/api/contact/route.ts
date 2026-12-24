@@ -113,9 +113,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     )
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return NextResponse.json({ success: false }, { status: 400 })
+  }
   // 1b. Security: Honeypot check (silently drop bot submissions)
-  if (isHoneypotTriggered(body)) {
-    return NextResponse.json({ success: true, message: 'Application received.' })
+  if (body.companyWebsite || isHoneypotTriggered(body)) {
+    return NextResponse.json({ success: false })
   }
 
   // 2. Validate required fields
@@ -127,14 +130,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const { type } = parsed.data
-  const name = sanitizeString(parsed.data.name)
+  if (type === 'general' && !parsed.data.message) {
+    return NextResponse.json({ success: false, error: 'Message required.' }, { status: 400 })
+  }
+  if (type === 'general') body = parsed.data
+  const name = sanitizeString(parsed.data.name).replace(/[\r\n]/g, ' ')
   const email = parsed.data.email.trim().toLowerCase()
   const apiKey = process.env.RESEND_API_KEY
   const resend = apiKey ? new Resend(apiKey) : null
-
-  // Track whether at least one critical action succeeded
-  let ownerNotified = false
-  let applicantConfirmed = false
 
   // 3. Send owner notification email
   if (!resend) {
@@ -149,16 +152,16 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   try {
-    await resend.emails.send({
+    const result = await resend.emails.send({
       from: FROM_EMAIL,
       to: NOTIFICATION_EMAIL,
+      reply_to: email,
       subject: subjectFor(type, name),
       html: contactNotificationEmail(body),
     })
-    ownerNotified = true
-    console.log('[contact] Owner notification sent for:', email)
-  } catch (err) {
-    console.error('[contact] Failed to send owner notification:', err)
+    if (result.error || !result.data?.id) throw new Error('Email not accepted')
+  } catch {
+    return NextResponse.json({ success: false, error: 'Delivery failed.' }, { status: 502 })
   }
 
   // 4. Fire-and-forget Slack notification
@@ -195,36 +198,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     })()
   }
 
-  // 6. Send confirmation email to applicant
-  if (resend) {
+  // Applications keep their receipt. General inquiries get an inline acknowledgement.
+  if (type !== 'general') {
     try {
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: FROM_EMAIL,
         to: email,
-        subject: `We received your application, ${name}`,
+        subject: 'Thank you for your inquiry',
         html: confirmationEmail(name, type),
       })
-      applicantConfirmed = true
-      console.log('[contact] Confirmation email sent to:', email)
-    } catch (err) {
-      console.error('[contact] Failed to send confirmation to applicant:', err)
+      if (result.error) console.warn('[contact] Receipt declined')
+    } catch {
+      console.warn('[contact] Receipt unavailable')
     }
-  } else {
-    applicantConfirmed = true
   }
-
-  // 7. Determine response
-  if (!ownerNotified && !applicantConfirmed) {
-    console.error('[contact] Complete email failure for submission from:', email)
-    return NextResponse.json(
-      { success: false, error: 'Unable to process your submission right now. Please try again.' },
-      { status: 500 }
-    )
-  }
-
-  // Partial email failure is still a success from the user's perspective
-  return NextResponse.json(
-    { success: true, message: 'Application received.' },
-    { status: 200 }
-  )
+  return NextResponse.json({ success: true, message: 'Message accepted.' })
 }
