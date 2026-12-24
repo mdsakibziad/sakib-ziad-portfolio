@@ -6,92 +6,84 @@ import Image from 'next/image'
 import {
   ArrowRight,
   ArrowUpRight,
+  CheckCircle2,
   GitBranch,
+  Lightbulb,
   Play,
   Scale,
-  ShieldCheck,
   Sparkles,
-  Target,
-  Zap,
+  X,
 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { AiPmCaseExplorer } from '@/components/ai-pm-case-explorer'
+import { AI_PM_CASE_STUDIES, type AiPmCaseStudy } from '@/lib/ai-pm-cases'
 import { cn } from '@/lib/utils'
 
-const FRAMEWORK_PILLARS = [
+const MARQUEE_BRANDS = [
+  'Witlyn Studio',
+  'FlowPilot AI',
+  'TriageGPT',
+  'EvalPulse',
+  'Solaé',
+  'Lipéa',
+  'Nuécera',
+] as const
+
+const WHY_ME_CARDS = [
   {
-    num: '01',
-    title: 'NARRATIVE WITH STAKES',
-    desc: 'Problem → Why it mattered → What I did → Why it worked. Context, tension, and decision logic first.',
+    title: 'Systems thinking',
+    body: 'I break ambiguous workflows into clear inputs, constraints, and measurable human outcomes before writing a single spec.',
   },
   {
-    num: '02',
-    title: 'SHOW THE CHANGE',
-    desc: '7 clicks → 4. 30s faster onboarding. -18 pts Step 2 drop-off. Metrics that tell a human story.',
+    title: '0-to-1 AI execution',
+    body: 'From diagnosing Step 2 activation drop-off to turning a 6-week creative bottleneck into a deterministic 72-hour pipeline.',
   },
   {
-    num: '03',
-    title: 'THE "WHY" MOMENTS',
-    desc: 'No 15 sticky-note photos. Only the insight, the pivot decision, and the trade-off made.',
+    title: 'Evals & trust design',
+    body: 'Probabilistic products fail when users cannot verify them. I pair golden eval gates with inline citations and confidence thresholds.',
   },
   {
-    num: '04',
-    title: 'BUILT LIKE A PRODUCT',
-    desc: 'Structured for 60-second executive comprehension: zero clutter, clear paths, testable UX.',
+    title: 'Builder mindset',
+    body: 'I prototype, test navigation, track where people drop off, and iterate in public—treating every workflow like a live product.',
   },
 ] as const
 
-const AI_DECISION_PRINCIPLES = [
+const HOW_I_WORK_CARDS = [
   {
-    id: 'probabilistic-ux',
-    label: '01 // TRUST & ABSTENTION',
-    question: 'When should an AI product say "I am not sure"?',
-    decision: 'Enforce strict confidence thresholds and inline source citations.',
-    why: 'In enterprise workflows, one confident hallucination destroys 100% of user trust. Trading 8% autonomous coverage for forced abstention increased agent adoption from 31% to 86%.',
-    tradeOff: 'Lower full-automation rate vs. near-zero policy hallucination.',
+    eyebrow: 'EVALS',
+    title: 'Evals before vibes',
+    body: 'Replaced 3-day manual playground checks with a 240-case CI evaluation gate—catching edge-case regressions and cutting inference spend by 60%.',
   },
   {
-    id: 'activation-first',
-    label: '02 // BLANK-CANVAS PARALYSIS',
-    question: 'Why do users drop off on Step 2 of AI onboarding?',
-    decision: 'Kill raw prompt boxes on Day 1. Ship intent-matched starter templates.',
-    why: 'Users do not want to become prompt engineers before seeing value. Pre-seeding sample context cut setup from 7 clicks to 4 and shaved 30 seconds off time-to-first-output.',
-    tradeOff: 'Hidden advanced LLM knobs vs. +62% Day-7 retention lift.',
+    eyebrow: 'DATA TO DECISION',
+    title: 'Metrics that tell a human story',
+    body: '7 clicks down to 4. 30 seconds faster onboarding. 18-point drop in Step 2 abandonment. Numbers should prove someone’s workflow got easier.',
   },
   {
-    id: 'evals-over-vibes',
-    label: '03 // RELIABILITY & COST',
-    question: 'How do you ship prompt updates without breaking production?',
-    decision: 'Replace manual playground "vibe checks" with a 240-case CI eval gate.',
-    why: 'Prompt edits silently regress edge cases. Automated faithfulness + latency assertions let us safely route 70% of traffic to smaller models and cut inference cost by 60%.',
-    tradeOff: '12-minute PR check delay vs. zero silent production regressions.',
+    eyebrow: 'GUARDRAILS',
+    title: 'Confidence thresholds & abstention',
+    body: 'Forced explicit abstention below 0.78 confidence with inline policy citations—cutting hallucinations from 18% to 2.1% and lifting adoption to 86%.',
   },
   {
-    id: 'constrained-systems',
-    label: '04 // DETERMINISTIC PIPELINES',
-    question: 'Why do open-ended AI generators fail commercial teams?',
-    decision: 'Lock domain constraints into a structured 3-stage pipeline.',
-    why: 'Teams do not want infinite randomness—they want repeatable quality. Constraining parameters turned a 6-week production bottleneck into a 72-hour predictable system.',
-    tradeOff: 'Less stylistic randomness vs. 90%+ first-pass usability.',
+    eyebrow: 'PHASING',
+    title: 'Delete friction before adding features',
+    body: 'Hid 12 advanced model knobs on Day 1 and pre-seeded intent templates—so users saw real AI value in 22 seconds instead of staring at a blank prompt.',
   },
 ] as const
 
 export default function HomePage() {
-  const [activePrincipleId, setActivePrincipleId] = useState<string>(AI_DECISION_PRINCIPLES[0].id)
-  const activePrinciple =
-    AI_DECISION_PRINCIPLES.find((p) => p.id === activePrincipleId) || AI_DECISION_PRINCIPLES[0]
+  const [selectedCase, setSelectedCase] = useState<AiPmCaseStudy | null>(null)
+  const [workflowView, setWorkflowView] = useState<'after' | 'before'>('after')
 
   return (
-    <div className="bg-[#050609] text-[#ece8e1] min-h-screen selection:bg-[#f4521c] selection:text-[#050609]">
+    <div className="bg-[#f7f2ea] text-[#251f1b] min-h-screen selection:bg-[#274e4c] selection:text-[#fcf9f3]">
       {/* ════════════════════════════════════════════════════════════════════
-          01 · FIRST SCREEN HERO — EDITORIAL LIGHT CANVAS (MINDLY-INSPIRED)
+          01 · FIRST SCREEN HERO — ALREADY COMPLETED (MINDLY-INSPIRED)
       ════════════════════════════════════════════════════════════════════ */}
       <section
-        className="relative bg-[#faf9f6] text-[#141414] pt-28 sm:pt-36 pb-10 sm:pb-12 overflow-hidden border-b border-black/10"
+        className="relative bg-[#faf9f6] text-[#141414] pt-28 sm:pt-36 pb-10 sm:pb-12 overflow-hidden border-b border-[#e0dad1]"
         aria-label="Sakib Ziad — AI Product Manager"
       >
         <div className="container-luxury relative">
-          {/* ── Top-Right Circular Stamp Badge ── */}
+          {/* Top-Right Circular Stamp Badge */}
           <div
             className="hidden md:flex items-center justify-center absolute right-8 lg:right-14 top-10 w-24 h-24 select-none pointer-events-none"
             aria-hidden="true"
@@ -112,7 +104,7 @@ export default function HomePage() {
             <Sparkles className="w-4 h-4 text-[#141414] absolute" />
           </div>
 
-          {/* ── Centered Editorial Headline & CTAs ── */}
+          {/* Centered Editorial Headline & CTAs */}
           <div className="max-w-3xl mx-auto text-center space-y-5 relative z-20">
             <h1 className="font-serif text-[3.1rem] sm:text-[4.75rem] lg:text-[5.5rem] leading-[0.94] tracking-[-0.02em] text-[#141414] font-normal">
               Clearer AI thinking
@@ -125,31 +117,29 @@ export default function HomePage() {
               measurable outcomes, and products users actually trust.
             </p>
 
-            {/* Two Centered Pill Buttons */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="#case-studies"
+                href="#selected-work"
                 className="inline-flex items-center gap-2 rounded-full bg-[#141414] text-[#faf9f6] hover:bg-[#2a2a2a] transition-all h-11 px-6 text-xs sm:text-sm font-inter font-medium shadow-sm"
               >
                 <span>Explore case studies</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
 
-              <Link
-                href="/insights"
+              <a
+                href="#how-i-work"
                 className="inline-flex items-center gap-2 rounded-full bg-white text-[#141414] border border-black/10 hover:border-black/25 transition-all h-11 px-6 text-xs sm:text-sm font-inter font-medium shadow-sm"
               >
                 <span className="w-5 h-5 rounded-full bg-[#141414] text-white flex items-center justify-center">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
                 </span>
-                <span>Product thinking</span>
-              </Link>
+                <span>How I work</span>
+              </a>
             </div>
           </div>
 
-          {/* ── Central Visual Stage: Portrait + Floating Cards + Connector Arcs ── */}
+          {/* Central Visual Stage */}
           <div className="relative max-w-5xl mx-auto mt-6 sm:mt-8 pt-2">
-            {/* Subtle Connecting Arcs (Desktop) */}
             <svg
               className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
               viewBox="0 0 1000 460"
@@ -212,7 +202,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Central Portrait (2nd Uploaded Image) */}
+            {/* Central Portrait */}
             <div className="relative mx-auto max-w-[540px] sm:max-w-[600px] z-10">
               <div className="relative aspect-[4/3] w-full overflow-hidden">
                 <Image
@@ -225,7 +215,6 @@ export default function HomePage() {
                   className="object-contain object-bottom mix-blend-multiply"
                 />
               </div>
-              {/* Soft bottom fade into #faf9f6 */}
               <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#faf9f6] to-transparent pointer-events-none" />
             </div>
 
@@ -250,7 +239,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* ── Bottom Hero Corner Proof & Tag ── */}
+          {/* Bottom Hero Corner Proof & Tag */}
           <div className="mt-6 sm:mt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pt-2">
             <div className="space-y-2">
               <div className="w-6 h-[1px] bg-[#141414]/30" />
@@ -288,217 +277,70 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          02 · 4-PILLAR THINKING FRAMEWORK BAR
+          02 · BRANDS & SYSTEMS STRIP (THINKWITHDEEKSHA STYLE)
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="py-14 border-b border-[#292929] bg-[#050609]" aria-label="Portfolio Framework">
-        <div className="container-luxury">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {FRAMEWORK_PILLARS.map((pillar) => (
-              <div
-                key={pillar.num}
-                className="border border-[#292929] bg-[#0b0c10] p-5 space-y-2 hover:border-[#f4521c]/60 transition-colors"
+      <section
+        className="bg-[#fcf9f3] py-8 border-b border-[#e0dad1]"
+        aria-label="Brands and Systems"
+      >
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <p className="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-[#4e4641] mb-6">
+            BRANDS &amp; SYSTEMS I&apos;VE SHIPPED WITH
+          </p>
+        </div>
+
+        <div className="border-t border-b border-[#e0dad1] py-4 overflow-hidden">
+          <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-center md:justify-between gap-x-10 gap-y-3">
+            {MARQUEE_BRANDS.map((brand) => (
+              <span
+                key={brand}
+                className="font-serif text-xl sm:text-2xl text-[#251f1b]/75 hover:text-[#274e4c] transition-colors"
               >
-                <span className="font-mono text-[10px] text-[#f4521c] font-bold block">
-                  {pillar.num} // PRINCIPLE
-                </span>
-                <h2 className="font-inter font-black uppercase text-sm text-[#ece8e1] tracking-tight">
-                  {pillar.title}
-                </h2>
-                <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">{pillar.desc}</p>
-              </div>
+                {brand}
+              </span>
             ))}
           </div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          03 · INTERACTIVE CASE STUDIES (PROBLEM → WHY → WHAT → WHY IT WORKED)
+          03 · WHY ME (12-COLUMN ASYMMETRIC SPLIT · THINKWITHDEEKSHA STYLE)
       ════════════════════════════════════════════════════════════════════ */}
       <section
-        id="case-studies"
-        className="py-20 sm:py-24 border-b border-[#292929] bg-[#050609]"
-        aria-label="AI Product Case Studies"
+        className="bg-[#f7f2ea] py-20 sm:py-24"
+        aria-label="Why Me"
       >
-        <div className="container-luxury">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#292929] pb-6 mb-10">
-            <div className="space-y-2">
-              <span className="label-mono !text-[#f4521c] flex items-center gap-2">
-                <span className="w-2 h-2 bg-[#f4521c]" />
-                CASE STUDIES · SAMPLE AI PM VAULT
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left 5 Cols */}
+            <div className="md:col-span-5 space-y-4">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4e4641] block">
+                WHY ME
               </span>
-              <h2 className="font-inter font-black uppercase text-3xl sm:text-5xl text-[#ece8e1] tracking-[-0.04em] leading-none">
-                HOW I THINK &amp; WHY IT WORKED
+              <h2 className="font-serif text-4xl sm:text-5xl text-[#251f1b] leading-[1.04] tracking-[-0.02em] font-normal">
+                An operator{' '}
+                <span className="italic text-[#274e4c]">and a builder.</span>
               </h2>
-            </div>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-[#ece8e1] hover:text-[#f4521c] transition-colors shrink-0"
-            >
-              <span>VIEW ALL CASE STUDIES</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <AiPmCaseExplorer />
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════════════════
-          04 · DECISION LOGIC & TRADE-OFF PLAYBOOK
-      ════════════════════════════════════════════════════════════════════ */}
-      <section
-        className="py-20 sm:py-24 border-b border-[#292929] bg-[#0b0c10]"
-        aria-label="AI Product Decision Logic"
-      >
-        <div className="container-luxury">
-          <div className="flex items-center justify-between border-b border-[#292929] pb-4 mb-10">
-            <span className="label-mono !text-[#f4521c] flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#f4521c]" />
-              DECISION ARCHITECTURE
-            </span>
-            <span className="label-mono text-[#8a8a8a]">INTERVIEW LOGIC · TRADE-OFFS</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1] tracking-[-0.04em] leading-tight">
-                THE DECISIONS THAT MATTER IN AI PRODUCTS.
-              </h2>
-              <p className="font-inter text-sm sm:text-base text-[#bdb8b0] leading-relaxed">
-                Shipping an LLM wrapper is easy. Deciding when to constrain outputs, when to abstain,
-                and what friction to delete is the actual product job.
-              </p>
-
-              <div className="space-y-2 pt-2">
-                {AI_DECISION_PRINCIPLES.map((item) => {
-                  const active = item.id === activePrinciple.id
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActivePrincipleId(item.id)}
-                      className={cn(
-                        'w-full text-left p-4 border transition-all flex items-center justify-between gap-3',
-                        active
-                          ? 'border-[#f4521c] bg-[#050609] text-[#ece8e1]'
-                          : 'border-[#292929] bg-[#050609]/50 text-[#8a8a8a] hover:text-[#ece8e1]'
-                      )}
-                    >
-                      <span className="font-mono text-xs uppercase font-bold">{item.label}</span>
-                      <ArrowRight
-                        className={cn(
-                          'w-4 h-4 shrink-0',
-                          active ? 'text-[#f4521c]' : 'text-[#8a8a8a]'
-                        )}
-                      />
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="border border-[#292929] bg-[#050609] p-6 sm:p-8 space-y-6">
-                <div className="space-y-2 border-b border-[#292929] pb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4521c] font-bold">
-                    {activePrinciple.label}
-                  </span>
-                  <h3 className="font-inter font-black text-xl sm:text-2xl text-[#ece8e1]">
-                    {activePrinciple.question}
-                  </h3>
-                </div>
-
-                <div className="space-y-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a8a8a] block">
-                    PRODUCT DECISION
-                  </span>
-                  <p className="font-inter font-bold text-base sm:text-lg text-[#ece8e1]">
-                    {activePrinciple.decision}
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a8a8a] block">
-                    WHY IT WORKED
-                  </span>
-                  <p className="font-inter text-sm text-[#bdb8b0] leading-relaxed">
-                    {activePrinciple.why}
-                  </p>
-                </div>
-
-                <div className="border border-[#292929] border-l-2 border-l-[#f4521c] bg-[#0b0c10] p-4 flex items-start gap-3">
-                  <Scale className="w-4 h-4 text-[#f4521c] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#f4521c] font-bold block">
-                      EXPLICIT TRADE-OFF
-                    </span>
-                    <p className="font-inter text-xs sm:text-sm text-[#ece8e1] mt-1">
-                      {activePrinciple.tradeOff}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════════════════
-          05 · PORTFOLIO BUILT LIKE A PRODUCT (META PROOF)
-      ════════════════════════════════════════════════════════════════════ */}
-      <section
-        className="py-20 sm:py-24 border-b border-[#292929] bg-[#050609]"
-        aria-label="Portfolio Product Thinking"
-      >
-        <div className="container-luxury">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="label-mono !text-[#f4521c] flex items-center gap-2">
-                <span className="w-2 h-2 bg-[#f4521c]" />
-                05 // PORTFOLIO AS A PRODUCT
-              </span>
-              <h2 className="font-inter font-black uppercase text-3xl sm:text-4xl text-[#ece8e1] tracking-[-0.04em] leading-tight">
-                IF THE PORTFOLIO ISN&apos;T USABLE, IT UNDERCUTS THE MESSAGE.
-              </h2>
-              <p className="font-inter text-sm sm:text-base text-[#bdb8b0] leading-relaxed">
-                Instead of burying reviewers under 15 wireframe screenshots and vague adjectives,
-                this site is structured to answer a hiring manager&apos;s 3 core questions in under
-                60 seconds.
+              <p className="font-inter text-sm sm:text-base text-[#4e4641] leading-relaxed pt-1">
+                Most AI portfolios show screenshots. Mine focuses on how I diagnose user
+                friction, design around probabilistic failure modes, and make the trade-offs
+                that move real metrics.
               </p>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                {
-                  icon: Target,
-                  title: 'Zero Scroll Tax',
-                  body: 'All 4 case studies are accessible in one interactive tab switcher with instant before/after metrics.',
-                },
-                {
-                  icon: GitBranch,
-                  title: 'Workflow Diffs > Mockups',
-                  body: 'Every case includes a step-by-step Before vs. After toggle showing friction removed.',
-                },
-                {
-                  icon: ShieldCheck,
-                  title: 'Trade-offs Up Front',
-                  body: 'Highlights what was intentionally cut or delayed—because prioritization is the job.',
-                },
-                {
-                  icon: Zap,
-                  title: 'Iterated in Public',
-                  body: 'Built as a live product on sakibziad.my, continuously refined for clarity and speed.',
-                },
-              ].map((card) => (
+            {/* Right 7 Cols: 2x2 Hairline Card Grid */}
+            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {WHY_ME_CARDS.map((card) => (
                 <div
                   key={card.title}
-                  className="border border-[#292929] bg-[#0b0c10] p-5 space-y-2"
+                  className="bg-[#fcf9f3] border border-[#e0dad1] rounded-[2px] p-6 space-y-2.5"
                 >
-                  <card.icon className="w-4 h-4 text-[#f4521c]" />
-                  <h3 className="font-inter font-bold text-sm uppercase text-[#ece8e1]">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#274e4c] font-normal">
                     {card.title}
                   </h3>
-                  <p className="font-inter text-xs text-[#8a8a8a] leading-relaxed">{card.body}</p>
+                  <p className="font-inter text-xs sm:text-sm text-[#4e4641] leading-relaxed">
+                    {card.body}
+                  </p>
                 </div>
               ))}
             </div>
@@ -507,34 +349,362 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════════════
-          06 · DIRECT CTA
+          04 · SELECTED WORK, MEASURED. (2x2 CASE CARDS + INTERACTIVE DEEP-DIVE)
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 sm:py-24 bg-[#0b0c10]" aria-label="Contact CTA">
-        <div className="container-luxury max-w-3xl text-center space-y-6">
-          <span className="label-mono !text-[#f4521c] block">
-            // OPEN FOR AI PRODUCT MANAGER ROLES &amp; 0-TO-1 COLLABORATIONS
-          </span>
-          <h2 className="font-inter font-black uppercase text-3xl sm:text-5xl text-[#ece8e1] tracking-[-0.04em] leading-tight">
-            WANT TO WALK THROUGH THE TRADE-OFFS LIVE?
-          </h2>
-          <p className="font-inter text-sm sm:text-base text-[#bdb8b0] leading-relaxed">
-            Happy to share deeper product specs, evaluation sheets, and how I approach 0-to-1 AI
-            workflows from discovery to shipped metrics.
-          </p>
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Button asChild className="btn-acid h-12 px-8 rounded-none">
-              <Link href="/contact" className="flex items-center gap-2">
-                <span>GET IN TOUCH</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="h-12 px-8 rounded-none border-[#292929] text-[#ece8e1] hover:border-[#f4521c]"
+      <section
+        id="selected-work"
+        className="bg-[#fcf9f3] py-20 sm:py-24 border-t border-b border-[#e0dad1]"
+        aria-label="Selected Work, Measured"
+      >
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          {/* Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#251f1b] leading-[1.04] tracking-[-0.02em] font-normal">
+              Selected work, <span className="italic text-[#274e4c]">measured.</span>
+            </h2>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 font-inter text-sm font-medium text-[#274e4c] hover:text-[#346662] transition-colors shrink-0"
             >
-              <a href="mailto:witlyn@sakibziad.my">witlyn@sakibziad.my</a>
-            </Button>
+              <span>All projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* 2x2 Case Study Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {AI_PM_CASE_STUDIES.map((cs) => {
+              const isSelected = selectedCase?.id === cs.id
+              return (
+                <button
+                  key={cs.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCase(isSelected ? null : cs)
+                    setWorkflowView('after')
+                  }}
+                  className={cn(
+                    'text-left bg-[#f7f2ea] border rounded-[2px] p-6 sm:p-7 transition-all flex flex-col justify-between gap-5 group',
+                    isSelected
+                      ? 'border-[#274e4c] ring-1 ring-[#274e4c]'
+                      : 'border-[#e0dad1] hover:border-[#274e4c]/60'
+                  )}
+                >
+                  <div className="space-y-4 w-full">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#4e4641]">
+                        {cs.num} · {cs.domain}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-[#274e4c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-serif text-2xl sm:text-3xl text-[#274e4c] leading-[1.12] font-normal">
+                        {cs.metrics[0].before} → {cs.metrics[0].after} ({cs.metrics[0].delta})
+                      </h3>
+                      <p className="font-inter font-medium text-sm text-[#251f1b]">
+                        {cs.product} — {cs.headline}
+                      </p>
+                      <p className="font-inter text-xs sm:text-sm text-[#4e4641] leading-relaxed">
+                        {cs.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#e0dad1]/70 w-full">
+                    <div className="flex flex-wrap gap-1.5">
+                      {cs.stack.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] px-2 py-1 border border-[#e0dad1] bg-[#fcf9f3] text-[#4e4641] rounded-[2px]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#274e4c] font-semibold">
+                      {isSelected ? 'Close breakdown' : 'Read why →'}
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* ── Expandable Case Study Deep-Dive (Problem → Why → What → Why it worked) ── */}
+          {selectedCase && (
+            <div className="mt-6 bg-[#f7f2ea] border border-[#274e4c] rounded-[2px] p-6 sm:p-8 space-y-8">
+              <div className="flex items-start justify-between gap-4 border-b border-[#e0dad1] pb-5">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#274e4c] font-semibold block">
+                    CASE {selectedCase.num} // {selectedCase.product} · {selectedCase.role}
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#251f1b] font-normal">
+                    {selectedCase.headline}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCase(null)}
+                  className="p-2 border border-[#e0dad1] bg-[#fcf9f3] text-[#251f1b] hover:border-[#274e4c] transition-colors"
+                  aria-label="Close case breakdown"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Metrics Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {selectedCase.metrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="bg-[#fcf9f3] border border-[#e0dad1] p-4 space-y-1"
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#4e4641] block">
+                      {m.label}
+                    </span>
+                    <div className="font-serif text-xl sm:text-2xl text-[#274e4c]">
+                      <span className="text-sm text-[#4e4641]/60 line-through mr-1.5 font-sans">
+                        {m.before}
+                      </span>
+                      {m.after}
+                    </div>
+                    <span className="font-mono text-[10px] text-[#cb7d34] font-semibold block">
+                      {m.delta}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Narrative + Workflow Diff */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#274e4c] font-semibold block mb-1.5">
+                        01 // PROBLEM
+                      </span>
+                      <p className="font-inter text-sm text-[#251f1b] leading-relaxed">
+                        {selectedCase.narrative.problem}
+                      </p>
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#274e4c] font-semibold block mb-1.5">
+                        02 // WHY IT MATTERED
+                      </span>
+                      <p className="font-inter text-sm text-[#4e4641] leading-relaxed">
+                        {selectedCase.narrative.whyItMattered}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#e0dad1]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#274e4c] font-semibold block mb-2.5">
+                      03 // WHAT I DID
+                    </span>
+                    <ul className="space-y-2">
+                      {selectedCase.narrative.whatIDid.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 font-inter text-sm text-[#251f1b]"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#274e4c] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#e0dad1]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#274e4c] font-semibold block mb-1.5">
+                      04 // WHY IT WORKED
+                    </span>
+                    <p className="font-inter text-sm text-[#4e4641] leading-relaxed">
+                      {selectedCase.narrative.whyItWorked}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Before / After Diff */}
+                <div className="lg:col-span-5 bg-[#fcf9f3] border border-[#e0dad1] p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4e4641] font-semibold">
+                      WORKFLOW DIFF
+                    </span>
+                    <div className="inline-flex border border-[#e0dad1] bg-[#f7f2ea]">
+                      <button
+                        type="button"
+                        onClick={() => setWorkflowView('before')}
+                        className={cn(
+                          'px-2.5 py-1 font-mono text-[10px] uppercase',
+                          workflowView === 'before'
+                            ? 'bg-[#251f1b] text-[#fcf9f3]'
+                            : 'text-[#4e4641]'
+                        )}
+                      >
+                        Before
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setWorkflowView('after')}
+                        className={cn(
+                          'px-2.5 py-1 font-mono text-[10px] uppercase',
+                          workflowView === 'after'
+                            ? 'bg-[#274e4c] text-[#fcf9f3]'
+                            : 'text-[#4e4641]'
+                        )}
+                      >
+                        After
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {(workflowView === 'after'
+                      ? selectedCase.workflowComparison.afterSteps
+                      : selectedCase.workflowComparison.beforeSteps
+                    ).map((step, i) => (
+                      <div
+                        key={i}
+                        className={cn(
+                          'p-2.5 border font-mono text-xs',
+                          workflowView === 'after'
+                            ? 'border-[#274e4c]/30 bg-[#274e4c]/5 text-[#251f1b]'
+                            : 'border-[#e0dad1] bg-[#f7f2ea] text-[#4e4641]'
+                        )}
+                      >
+                        {step}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* The "Why" Moments */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#e0dad1]">
+                <div className="bg-[#fcf9f3] border border-[#e0dad1] p-4 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[#274e4c]">
+                    <Lightbulb className="w-3.5 h-3.5" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
+                      THE INSIGHT
+                    </span>
+                  </div>
+                  <p className="font-inter text-xs text-[#4e4641] leading-relaxed">
+                    {selectedCase.whyMoments.insight}
+                  </p>
+                </div>
+
+                <div className="bg-[#fcf9f3] border border-[#e0dad1] p-4 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[#274e4c]">
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
+                      DIRECTION SHIFT
+                    </span>
+                  </div>
+                  <p className="font-inter text-xs text-[#4e4641] leading-relaxed">
+                    {selectedCase.whyMoments.decisionShift}
+                  </p>
+                </div>
+
+                <div className="bg-[#fcf9f3] border border-[#e0dad1] border-l-2 border-l-[#274e4c] p-4 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-[#274e4c]">
+                    <Scale className="w-3.5 h-3.5" />
+                    <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
+                      TRADE-OFF &amp; WHY
+                    </span>
+                  </div>
+                  <p className="font-inter text-xs text-[#251f1b] leading-relaxed">
+                    {selectedCase.whyMoments.tradeOff}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════════════════════
+          05 · HOW I WORK (2x2 GRID · THINKWITHDEEKSHA STYLE)
+      ════════════════════════════════════════════════════════════════════ */}
+      <section id="how-i-work" className="bg-[#f7f2ea] py-20 sm:py-24" aria-label="How I Work">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 space-y-10">
+          <div className="space-y-3 max-w-2xl">
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#4e4641] block">
+              HOW I WORK
+            </span>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#251f1b] leading-[1.04] tracking-[-0.02em] font-normal">
+              I own the part where AI{' '}
+              <span className="italic text-[#274e4c]">has to be right.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {HOW_I_WORK_CARDS.map((card) => (
+              <div
+                key={card.eyebrow}
+                className="bg-[#fcf9f3] border border-[#e0dad1] rounded-[2px] p-6 sm:p-7 space-y-2.5"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#274e4c] font-semibold block">
+                  {card.eyebrow}
+                </span>
+                <h3 className="font-serif text-2xl text-[#251f1b] font-normal">{card.title}</h3>
+                <p className="font-inter text-xs sm:text-sm text-[#4e4641] leading-relaxed">
+                  {card.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 font-inter text-sm font-medium text-[#274e4c] hover:text-[#346662] transition-colors"
+            >
+              <span>See the full case studies</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════════════════════
+          06 · FINAL CTA (CENTERED · NO WRITING SECTION)
+      ════════════════════════════════════════════════════════════════════ */}
+      <section
+        className="bg-[#f7f2ea] py-20 sm:py-24 border-t border-[#e0dad1]"
+        aria-label="Contact CTA"
+      >
+        <div className="max-w-4xl mx-auto px-6 md:px-10 text-center space-y-8">
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#251f1b] leading-[1.04] tracking-[-0.02em] font-normal">
+            Let&apos;s build where AI meets{' '}
+            <span className="italic text-[#274e4c]">real-world complexity.</span>
+          </h2>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.linkedin.com/in/sakib-ziad-290104211/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#274e4c] hover:bg-[#346662] text-[#fcf9f3] font-inter text-sm font-medium px-6 py-3 rounded-[2px] transition-colors"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="mailto:witlyn@sakibziad.my"
+              className="inline-flex items-center gap-2 bg-[#fcf9f3] border border-[#e0dad1] hover:border-[#274e4c] text-[#251f1b] font-inter text-sm font-medium px-6 py-3 rounded-[2px] transition-colors"
+            >
+              <span>Email</span>
+            </a>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[#fcf9f3] border border-[#e0dad1] hover:border-[#274e4c] text-[#251f1b] font-inter text-sm font-medium px-6 py-3 rounded-[2px] transition-colors"
+            >
+              <span>Get in touch</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
